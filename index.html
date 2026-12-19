@@ -54,7 +54,8 @@
     width:40px;height:40px;flex:0 0 40px;border:1px solid var(--gold-dark);border-radius:50%;
     display:grid;place-items:center;color:var(--gold);background:var(--bg2);
   }
-  .brand-name{font-family:"Barlow Condensed",sans-serif;font-size:1.55rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1}
+  .brand>span:last-child{min-width:0}
+  .brand-name{display:block;font-family:"Barlow Condensed",sans-serif;font-size:1.55rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:54vw}
   .brand-sub{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
   .topbar-spacer{flex:1}
   .user-chip{display:flex;align-items:center;gap:10px;min-width:0}
@@ -140,11 +141,12 @@
   .tabs button.active{background:var(--gold);color:#241b08}
   .field{margin-bottom:14px}
   .field label{display:block;font-weight:600;margin-bottom:6px;font-size:.95rem}
-  .field input{
+  .field input,.field select{
     width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;
     color:var(--text);padding:13px 14px;min-height:50px;
   }
-  .field input:focus{outline:2px solid var(--gold-dark);border-color:var(--gold)}
+  .field input:focus,.field select:focus{outline:2px solid var(--gold-dark);border-color:var(--gold)}
+  .field input[type="time"]{color-scheme:dark}
   .field .hint{color:var(--faint);font-size:.85rem;margin-top:5px}
   .form-msg{border-radius:12px;padding:12px 14px;margin-bottom:16px;font-weight:500;display:none}
   .form-msg.err{display:block;background:var(--danger-bg);border:1px solid #6b3a32;color:#f0c4bb}
@@ -246,6 +248,20 @@
   .stat .v{font-family:"Barlow Condensed",sans-serif;font-size:1.9rem;font-weight:700;color:var(--gold-2);line-height:1.1}
   .stat .l{color:var(--muted);font-size:.85rem}
 
+  /* ---------- configurações da barbearia ---------- */
+  .settings-box{background:var(--card);border:1px solid var(--gold-dark);border-radius:20px;padding:22px 20px;margin-bottom:28px}
+  @media(min-width:760px){.settings-box{padding:28px}}
+  .settings-box h3{margin:0;font-size:1.7rem;text-transform:uppercase}
+  .settings-sub{color:var(--muted);margin:6px 0 18px}
+  .settings-grid{display:grid;gap:0 14px}
+  @media(min-width:640px){.settings-grid{grid-template-columns:repeat(3,1fr)}}
+  .days-check{display:flex;flex-wrap:wrap;gap:8px}
+  .day-check{display:inline-flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:46px;cursor:pointer;font-weight:600;color:var(--muted)}
+  .day-check input{width:19px;height:19px;accent-color:var(--gold);margin:0;cursor:pointer}
+  .day-check:has(input:checked){border-color:var(--gold);background:var(--card2);color:var(--text)}
+  .cfg-preview{background:var(--bg2);border:1px dashed var(--gold-dark);border-radius:12px;padding:12px 14px;color:#e6dbc4;margin:4px 0 16px}
+  .barber-agenda-title{font-size:1.7rem;text-transform:uppercase;margin:0 0 14px}
+
   /* ---------- instalar / rodapé ---------- */
   .install{
     margin-top:40px;background:linear-gradient(180deg,var(--card2),var(--card));
@@ -295,7 +311,7 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9 20 19M8.1 16.1 20 5"/></svg>
       </span>
       <span>
-        <span class="brand-name">Barbearia</span><br />
+        <span class="brand-name" id="brandName">Barbearia</span><br />
         <span class="brand-sub">Corte &amp; Barba</span>
       </span>
     </div>
@@ -318,9 +334,9 @@
       <h1>Seu corte<br />no <span class="gold">horário certo</span></h1>
       <p class="lead">Escolha o serviço, o dia e o horário livre direto pelo celular. Sem fila, sem espera: chegou, sentou, saiu no estilo.</p>
       <div class="hero-meta">
-        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Segunda a sábado</span>
-        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Das 9h às 19h</span>
-        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Domingo fechado</span>
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> <span id="heroDays">Segunda a sábado</span></span>
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span id="heroHours">Das 9h às 19h</span></span>
+        <span id="heroClosedWrap"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> <span id="heroClosed">Domingo fechado</span></span>
       </div>
       <div class="hero-ctas">
         <button class="btn btn-gold" id="btnHeroBook" type="button">Agendar horário</button>
@@ -350,7 +366,7 @@
     </div>
     <div class="steps">
       <div class="step"><div class="num">1</div><h3>Crie sua conta</h3><p>Cadastro rápido com nome, WhatsApp, e-mail e senha. Depois é só entrar.</p></div>
-      <div class="step"><div class="num">2</div><h3>Escolha dia e hora</h3><p>Você vê os horários livres e os já ocupados de cada dia, de segunda a sábado.</p></div>
+      <div class="step"><div class="num">2</div><h3>Escolha dia e hora</h3><p>Você vê os horários livres e os já ocupados de cada dia em que a barbearia abre.</p></div>
       <div class="step"><div class="num">3</div><h3>Confirme e pronto</h3><p>Seu horário fica reservado na agenda do barbeiro. Precisou mudar? Cancele pelo app.</p></div>
     </div>
   </section>
@@ -457,13 +473,13 @@
 
       <div class="book-step">
         <h3><span class="n">2</span> Escolha o dia</h3>
-        <p class="sub">Segunda a sábado. Domingo a barbearia fecha.</p>
+        <p class="sub" id="daysSub">Segunda a sábado. Domingo a barbearia fecha.</p>
         <div class="days" id="dayGrid"></div>
       </div>
 
       <div class="book-step">
         <h3><span class="n">3</span> Escolha o horário</h3>
-        <p class="sub" id="timeSub">Horários de hora em hora, das 9h às 18h (último atendimento).</p>
+        <p class="sub" id="timeSub">Horários das 9h às 19h (último atendimento às 18h).</p>
         <div class="legend">
           <span><span class="dot free"></span> Livre</span>
           <span><span class="dot busy"></span> Ocupado</span>
@@ -491,6 +507,50 @@
 
     <!-- Painel do barbeiro -->
     <div id="viewBarber" class="hidden">
+      <div class="settings-box">
+        <h3>Configurações da barbearia</h3>
+        <p class="settings-sub">Coloque o nome da sua barbearia e os horários em que você fica disponível: a hora que abre, a hora que fecha e os dias de funcionamento. O que você salvar aqui aparece na hora para os clientes agendarem.</p>
+        <div class="form-msg" id="cfgMsg" role="alert"></div>
+        <div class="field">
+          <label for="cfgName">Nome da barbearia</label>
+          <input id="cfgName" type="text" maxlength="60" placeholder="Ex.: Barbearia do Zé" autocomplete="organization" />
+        </div>
+        <div class="settings-grid">
+          <div class="field">
+            <label for="cfgOpen">Hora que abre</label>
+            <input id="cfgOpen" type="time" value="09:00" />
+          </div>
+          <div class="field">
+            <label for="cfgClose">Hora que fecha</label>
+            <input id="cfgClose" type="time" value="19:00" />
+          </div>
+          <div class="field">
+            <label for="cfgSlot">Tempo de cada atendimento</label>
+            <select id="cfgSlot">
+              <option value="30">30 minutos</option>
+              <option value="45">45 minutos</option>
+              <option value="60" selected>1 hora</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Dias de funcionamento</label>
+          <div class="days-check" id="cfgDays">
+            <label class="day-check"><input type="checkbox" value="1" checked /><span>Segunda</span></label>
+            <label class="day-check"><input type="checkbox" value="2" checked /><span>Terça</span></label>
+            <label class="day-check"><input type="checkbox" value="3" checked /><span>Quarta</span></label>
+            <label class="day-check"><input type="checkbox" value="4" checked /><span>Quinta</span></label>
+            <label class="day-check"><input type="checkbox" value="5" checked /><span>Sexta</span></label>
+            <label class="day-check"><input type="checkbox" value="6" checked /><span>Sábado</span></label>
+            <label class="day-check"><input type="checkbox" value="0" /><span>Domingo</span></label>
+          </div>
+          <div class="hint">Marque os dias em que você atende. Nos dias desmarcados, o cliente vê “Fechado” e não consegue agendar.</div>
+        </div>
+        <p class="cfg-preview" id="cfgPreview"></p>
+        <button class="btn btn-gold btn-block" type="button" id="btnSaveSettings">Salvar configurações</button>
+      </div>
+
+      <h3 class="barber-agenda-title">Agenda do dia</h3>
       <div class="barber-bar">
         <div class="field">
           <label for="barberDate">Dia da agenda</label>
@@ -519,8 +579,8 @@
 </main>
 
 <footer>
-  <div class="f-brand">Barbearia</div>
-  <p>Segunda a sábado, das 9h às 19h · Domingo fechado</p>
+  <div class="f-brand" id="footerBrand">Barbearia</div>
+  <p id="footerHours">Segunda a sábado, das 9h às 19h · Domingo fechado</p>
   <p>Corte R$ 35 · Barba R$ 25 · Corte + Barba R$ 50 · Sobrancelha R$ 15</p>
 </footer>
 
@@ -550,9 +610,12 @@
     { name:"Corte + Barba", price:50, desc:"O completo: cabelo e barba no capricho.", icon:"combo" },
     { name:"Sobrancelha",   price:15, desc:"Limpeza e desenho da sobrancelha.", icon:"brow" }
   ];
-  var FIRST_HOUR = 9;    /* primeiro horário */
-  var LAST_HOUR  = 18;   /* último atendimento (fecha às 19h) */
   var DAYS_AHEAD = 14;   /* dias mostrados para agendar */
+  /* Padrão usado até o barbeiro salvar as configurações dele (tabela shop_settings). */
+  var DEFAULT_SETTINGS = { shop_name:"Barbearia", open_time:"09:00", close_time:"19:00", slot_minutes:60, open_days:[1,2,3,4,5,6] };
+  var settings = { shop_name:DEFAULT_SETTINGS.shop_name, open_time:DEFAULT_SETTINGS.open_time,
+                   close_time:DEFAULT_SETTINGS.close_time, slot_minutes:DEFAULT_SETTINGS.slot_minutes,
+                   open_days:DEFAULT_SETTINGS.open_days.slice() };
 
   var sb = null;
   try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch(e){ sb = null; }
@@ -582,12 +645,55 @@
     return DOW[d.getDay()] + ", " + d.getDate() + " de " + MON_LONG[d.getMonth()];
   }
   function normTime(t){ return String(t || "").slice(0,5); }
+  function timeToMin(t){
+    var p = normTime(t).split(":");
+    var h = parseInt(p[0], 10), m = parseInt(p[1] || "0", 10);
+    return (isNaN(h) ? 0 : h) * 60 + (isNaN(m) ? 0 : m);
+  }
+  function minToTime(min){ return pad(Math.floor(min / 60)) + ":" + pad(min % 60); }
+  function timeLabel(t){
+    var min = timeToMin(t), h = Math.floor(min / 60), m = min % 60;
+    return m ? h + "h" + pad(m) : h + "h";
+  }
   function isPastSlot(iso, time){
     var now = new Date();
     if (iso !== isoDate(now)) return iso < isoDate(now);
-    var h = parseInt(time.slice(0,2), 10);
-    return h * 60 <= now.getHours() * 60 + now.getMinutes();
+    return timeToMin(time) <= now.getHours() * 60 + now.getMinutes();
   }
+  /* Horários que o cliente pode escolher: da abertura até antes do fechamento,
+     de slot em slot (abre 9h, fecha 19h, 1h cada = último às 18h). */
+  function slotList(){
+    var out = [], start = timeToMin(settings.open_time), end = timeToMin(settings.close_time);
+    var step = [30,45,60].indexOf(+settings.slot_minutes) >= 0 ? +settings.slot_minutes : 60;
+    for (var m = start; m < end; m += step) out.push(minToTime(m));
+    return out;
+  }
+  function isOpenDay(dow){ return settings.open_days.indexOf(dow) >= 0; }
+  function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+  function joinNames(days){
+    var names = days.map(function(d){ return DOW[d]; });
+    if (names.length <= 1) return names.join("");
+    return names.slice(0, -1).join(", ") + " e " + names[names.length - 1];
+  }
+  function orderedDays(days){
+    return [1,2,3,4,5,6,0].filter(function(d){ return days.indexOf(d) >= 0; });
+  }
+  function daysSummary(days){
+    var od = orderedDays(days);
+    if (od.length === 7) return "Todos os dias";
+    if (od.join(",") === "1,2,3,4,5,6") return "Segunda a sábado";
+    if (od.join(",") === "1,2,3,4,5") return "Segunda a sexta";
+    return cap(joinNames(od));
+  }
+  function closedDays(days){
+    return orderedDays([0,1,2,3,4,5,6].filter(function(d){ return days.indexOf(d) < 0; }));
+  }
+  function closedSummary(days){
+    var cd = closedDays(days);
+    if (!cd.length) return "";
+    return cap(joinNames(cd)) + (cd.length === 1 ? " fechado" : " fechados");
+  }
+  function slotLabel(min){ return +min === 60 ? "1 hora" : min + " minutos"; }
   function firstName(n){ return String(n || "").trim().split(/\s+/)[0] || ""; }
 
   var toastTimer = null;
@@ -696,10 +802,10 @@
     return days;
   }
   function dayHasFutureSlots(d){
-    if (d.getDay() === 0) return false;
-    var iso = isoDate(d);
-    for (var h = FIRST_HOUR; h <= LAST_HOUR; h++){
-      if (!isPastSlot(iso, pad(h) + ":00")) return true;
+    if (!isOpenDay(d.getDay())) return false;
+    var iso = isoDate(d), slots = slotList();
+    for (var i = 0; i < slots.length; i++){
+      if (!isPastSlot(iso, slots[i])) return true;
     }
     return false;
   }
@@ -707,7 +813,7 @@
     var todayIso = isoDate(new Date());
     $("dayGrid").innerHTML = buildDays().map(function(d){
       var iso = isoDate(d);
-      var closed = d.getDay() === 0;
+      var closed = !isOpenDay(d.getDay());
       var noSlots = !closed && !dayHasFutureSlots(d);
       var disabled = closed || noSlots;
       var tag = closed ? "Fechado" : (iso === todayIso ? "Hoje" : "");
@@ -741,17 +847,20 @@
   function renderTimes(){
     var area = $("timeArea");
     if (!selDate){ area.innerHTML = '<div class="empty-note">Escolha um dia para ver os horários.</div>'; return; }
-    $("timeSub").textContent = "Horários de " + prettyDate(selDate) + " — de hora em hora, das 9h às 18h (último atendimento).";
+    var slots = slotList();
+    $("timeSub").textContent = "Horários de " + prettyDate(selDate) + " — das " + timeLabel(settings.open_time) +
+      " às " + timeLabel(settings.close_time) + ", atendimento de " + slotLabel(settings.slot_minutes) +
+      (slots.length ? " (último horário às " + timeLabel(slots[slots.length - 1]) + ")." : ".");
     var cells = [], freeCount = 0;
-    for (var h = FIRST_HOUR; h <= LAST_HOUR; h++){
-      var t = pad(h) + ":00";
+    for (var si = 0; si < slots.length; si++){
+      var t = slots[si];
       if (isPastSlot(selDate, t)) continue; /* hoje: esconde os que já passaram */
       var busy = !!occupied[t];
       if (!busy) freeCount++;
       cells.push(
         '<button type="button" class="time' + (selTime === t ? " selected" : "") + '" data-time="' + t + '"' +
         (busy ? " disabled" : "") + ' aria-pressed="' + (selTime === t) + '" aria-label="' + t + (busy ? " ocupado" : " livre") + '">' +
-        '<span class="t">' + h + 'h</span>' +
+        '<span class="t">' + timeLabel(t) + '</span>' +
         '<span class="st">' + (busy ? "Ocupado" : (selTime === t ? "Escolhido" : "Livre")) + '</span>' +
         '</button>'
       );
@@ -791,7 +900,7 @@
   function updateSummary(){
     var btn = $("btnConfirmBook");
     if (selService && selDate && selTime){
-      $("sumTitle").textContent = selService.name + " — " + selTime.replace(":00","h");
+      $("sumTitle").textContent = selService.name + " — " + timeLabel(selTime);
       $("sumDetail").textContent = prettyDate(selDate) + " às " + selTime + ". Chegue uns minutinhos antes.";
       $("sumTotal").textContent = money(selService.price);
       btn.disabled = false;
@@ -877,7 +986,7 @@
           var t = normTime(r.time);
           var future = r.status === "marcado" && !isPastSlot(r.date, t);
           return '<div class="appt' + (r.status === "cancelado" ? " is-cancelled" : "") + '">' +
-            '<div class="when"><div class="time-big">' + esc(t.replace(":00","h")) + '</div><div class="date-sm">' + esc(prettyDate(r.date)) + '</div></div>' +
+            '<div class="when"><div class="time-big">' + esc(timeLabel(t)) + '</div><div class="date-sm">' + esc(prettyDate(r.date)) + '</div></div>' +
             '<div><div class="who">' + esc(r.service) + '</div><div class="what">' + money(r.price) + ' · pagamento na barbearia</div></div>' +
             '<div class="actions">' + statusBadge(r.status) +
               (future ? '<button class="btn btn-danger btn-sm" type="button" data-cancel-mine="' + esc(r.id) + '">Cancelar</button>' : '') +
@@ -932,7 +1041,7 @@
           var digits = String(r.client_phone || "").replace(/\D/g, "");
           var wa = digits ? ' · <a href="https://wa.me/' + (digits.length <= 11 ? "55" + digits : digits) + '" target="_blank" rel="noopener">' + esc(r.client_phone) + ' (WhatsApp)</a>' : "";
           return '<div class="appt">' +
-            '<div class="when"><div class="time-big">' + esc(t.replace(":00","h")) + '</div><div class="date-sm">' + esc(t) + '</div></div>' +
+            '<div class="when"><div class="time-big">' + esc(timeLabel(t)) + '</div><div class="date-sm">' + esc(t) + '</div></div>' +
             '<div><div class="who">' + esc(r.client_name || "Cliente") + '</div>' +
             '<div class="what">' + esc(r.service) + ' · ' + money(r.price) + wa + '</div></div>' +
             '<div class="actions">' + statusBadge(r.status) +
@@ -970,6 +1079,136 @@
   $("btnBarberToday").addEventListener("click", function(){ $("barberDate").value = isoDate(new Date()); loadBarber(); });
   $("btnBarberRefresh").addEventListener("click", loadBarber);
 
+  /* ===== Configurações da barbearia (nome e horários do barbeiro) ===== */
+  function normalizeSettings(row){
+    if (!row) return null;
+    var name = String(row.shop_name || "").trim();
+    var open = normTime(row.open_time), close = normTime(row.close_time);
+    var slot = [30,45,60].indexOf(+row.slot_minutes) >= 0 ? +row.slot_minutes : 60;
+    var days = Array.isArray(row.open_days)
+      ? row.open_days.map(function(d){ return +d; }).filter(function(d){ return d >= 0 && d <= 6; })
+      : [];
+    days = days.filter(function(d, i){ return days.indexOf(d) === i; });
+    if (!/^\d{2}:\d{2}$/.test(open) || !/^\d{2}:\d{2}$/.test(close) || timeToMin(open) >= timeToMin(close)){
+      open = DEFAULT_SETTINGS.open_time; close = DEFAULT_SETTINGS.close_time;
+    }
+    return {
+      shop_name: name || DEFAULT_SETTINGS.shop_name,
+      open_time: open, close_time: close, slot_minutes: slot,
+      open_days: days.length ? days : DEFAULT_SETTINGS.open_days.slice()
+    };
+  }
+
+  function applySettingsToUI(){
+    document.title = settings.shop_name + " — Agende seu horário";
+    $("brandName").textContent = settings.shop_name;
+    $("footerBrand").textContent = settings.shop_name;
+    $("heroDays").textContent = daysSummary(settings.open_days);
+    $("heroHours").textContent = "Das " + timeLabel(settings.open_time) + " às " + timeLabel(settings.close_time);
+    var closed = closedSummary(settings.open_days);
+    $("heroClosedWrap").classList.toggle("hidden", !closed);
+    if (closed) $("heroClosed").textContent = closed;
+    $("footerHours").textContent = daysSummary(settings.open_days) + ", das " + timeLabel(settings.open_time) +
+      " às " + timeLabel(settings.close_time) + (closed ? " · " + closed : "");
+    $("daysSub").textContent = daysSummary(settings.open_days) + "." + (closed ? " " + closed + "." : "");
+    /* Se o dia/horário escolhido saiu do novo funcionamento, volta para um válido. */
+    var selDayObj = selDate ? parseISO(selDate) : null;
+    if (!selDayObj || !dayHasFutureSlots(selDayObj)) pickDefaultDay();
+    if (selTime && slotList().indexOf(selTime) < 0) selTime = null;
+    renderDays();
+    if (user) loadTimes(); else renderTimes();
+    updateSummary();
+    fillSettingsForm();
+  }
+
+  function loadSettings(){
+    if (!sb) return;
+    sb.from("shop_settings").select("*").eq("id", 1).maybeSingle()
+      .then(function(res){
+        var norm = (!res.error && res.data) ? normalizeSettings(res.data) : null;
+        if (norm){ settings = norm; applySettingsToUI(); }
+      })
+      .catch(function(){ /* mantém o padrão */ });
+  }
+
+  function cfgMsg(msg, ok){
+    var m = $("cfgMsg");
+    if (!msg){ m.className = "form-msg"; m.textContent = ""; return; }
+    m.className = "form-msg " + (ok ? "ok" : "err");
+    m.textContent = msg;
+  }
+  function readCfgForm(){
+    var days = [];
+    Array.prototype.forEach.call($("cfgDays").querySelectorAll("input[type=checkbox]"), function(cb){
+      if (cb.checked) days.push(+cb.value);
+    });
+    return {
+      shop_name: $("cfgName").value.trim(),
+      open_time: $("cfgOpen").value,
+      close_time: $("cfgClose").value,
+      slot_minutes: +$("cfgSlot").value,
+      open_days: days
+    };
+  }
+  function cfgError(cfg){
+    if (cfg.shop_name.length < 2) return "Coloque o nome da sua barbearia.";
+    if (!cfg.open_time) return "Coloque a hora que a barbearia abre.";
+    if (!cfg.close_time) return "Coloque a hora que a barbearia fecha.";
+    if (timeToMin(cfg.open_time) >= timeToMin(cfg.close_time))
+      return "A hora que abre precisa ser antes da hora que fecha. Confira os horários.";
+    if (!cfg.open_days.length) return "Marque pelo menos um dia de funcionamento.";
+    return "";
+  }
+  function updateCfgPreview(){
+    var cfg = readCfgForm(), err = cfgError(cfg);
+    $("cfgPreview").textContent = err
+      ? "Para o cliente vai aparecer assim que estiver tudo certo: nome da barbearia, dias e horários de funcionamento."
+      : "Para o cliente vai aparecer: " + cfg.shop_name + " · " + daysSummary(cfg.open_days).toLowerCase() +
+        ", das " + timeLabel(cfg.open_time) + " às " + timeLabel(cfg.close_time) +
+        " · atendimento de " + slotLabel(cfg.slot_minutes) + ".";
+  }
+  function fillSettingsForm(){
+    $("cfgName").value = settings.shop_name;
+    $("cfgOpen").value = settings.open_time;
+    $("cfgClose").value = settings.close_time;
+    $("cfgSlot").value = String(settings.slot_minutes);
+    Array.prototype.forEach.call($("cfgDays").querySelectorAll("input[type=checkbox]"), function(cb){
+      cb.checked = settings.open_days.indexOf(+cb.value) >= 0;
+    });
+    updateCfgPreview();
+  }
+  ["cfgName","cfgOpen","cfgClose","cfgSlot"].forEach(function(id){
+    $(id).addEventListener("input", updateCfgPreview);
+    $(id).addEventListener("change", updateCfgPreview);
+  });
+  Array.prototype.forEach.call($("cfgDays").querySelectorAll("input[type=checkbox]"), function(cb){
+    cb.addEventListener("change", updateCfgPreview);
+  });
+
+  $("btnSaveSettings").addEventListener("click", function(){
+    if (!sb || !user) return;
+    var cfg = readCfgForm(), err = cfgError(cfg);
+    if (err){ cfgMsg(err); toast(err, true); return; }
+    var btn = this;
+    setBusy(btn, true, "Salvando…"); cfgMsg("");
+    sb.from("shop_settings").update(cfg).eq("id", 1).select().maybeSingle()
+      .then(function(res){
+        setBusy(btn, false);
+        if (res.error){ cfgMsg(translateError(res.error)); return; }
+        if (!res.data){
+          cfgMsg("Não foi possível salvar. Confira se você entrou com a conta do barbeiro e tente de novo.");
+          return;
+        }
+        settings = normalizeSettings(res.data) || cfg;
+        applySettingsToUI();
+        cfgMsg("Configurações salvas! A " + settings.shop_name + " agora aparece para os clientes " +
+          daysSummary(settings.open_days).toLowerCase() + ", das " + timeLabel(settings.open_time) +
+          " às " + timeLabel(settings.close_time) + ".", true);
+        toast("Configurações da barbearia salvas!");
+      })
+      .catch(function(e){ setBusy(btn, false); cfgMsg(translateError(e)); });
+  });
+
   /* ===== Navegação de telas ===== */
   function showView(view){
     ["book","mine","barber"].forEach(function(v){
@@ -979,7 +1218,7 @@
       b.classList.toggle("active", b.getAttribute("data-view") === view);
     });
     if (view === "mine") loadMine();
-    if (view === "barber") loadBarber();
+    if (view === "barber"){ fillSettingsForm(); loadBarber(); }
     if (view === "book") loadTimes();
   }
   Array.prototype.forEach.call($("appTabs").querySelectorAll("[data-view]"), function(b){
@@ -1030,7 +1269,7 @@
       $("appGreeting").innerHTML = "Olá, " + esc(firstName(name) || "cliente") + "!" +
         (isBarber ? '<span class="role-badge">Barbeiro</span>' : "");
       $("appSub").textContent = isBarber
-        ? "Veja sua agenda do dia na aba “Agenda do barbeiro” — ou agende como cliente."
+        ? "Na aba “Agenda do barbeiro” você vê os clientes do dia e configura o nome e os horários da sua barbearia."
         : "Escolha o serviço, o dia e um horário livre.";
       $("tabBarber").classList.toggle("hidden", !isBarber);
       if (!$("barberDate").value) $("barberDate").value = isoDate(new Date());
@@ -1196,11 +1435,10 @@
   /* ===== Início ===== */
   pickDefaultDay();
   renderServices();
-  renderDays();
-  renderTimes();
-  updateSummary();
+  applySettingsToUI();
   applySession();
   initAuth();
+  loadSettings();
 })();
 </script>
 </body>
