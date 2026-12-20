@@ -304,7 +304,8 @@
   body.client-mode #btnHeroOwner,
   body.client-mode #donoGate,
   body.client-mode #donoClaim,
-  body.client-mode #planosDono{display:none !important}
+  body.client-mode #planosDono,
+  body.client-mode #trialSection{display:none !important}
   .client-link-box{background:var(--bg2);border:1px dashed var(--gold-dark);border-radius:14px;padding:18px 16px;margin-top:20px}
   .client-link-box h4{margin:0;font-family:"Barlow Condensed",sans-serif;font-size:1.45rem;font-weight:700;text-transform:uppercase;line-height:1.1;color:var(--gold-2)}
   .client-link-box p{color:var(--muted);margin:8px 0 0}
@@ -345,6 +346,25 @@
   .plan .plan-equiv span{display:block;color:var(--faint);font-weight:500;font-size:.9rem;margin-top:2px}
   .plan .btn{width:100%;padding:14px 18px;font-size:1.05rem}
   .plans-note{color:var(--faint);font-size:.9rem;margin:16px 0 0}
+  /* ---------- teste grátis de 7 dias do dono ---------- */
+  .trial-box{
+    background:linear-gradient(180deg,#2e2a1c,var(--card));border:1px solid var(--gold);
+    border-radius:20px;padding:22px 20px;margin-top:28px;
+  }
+  @media(min-width:760px){.trial-box{padding:26px 28px}}
+  .trial-box .trial-kicker{color:var(--gold-2);letter-spacing:.24em;text-transform:uppercase;font-size:.74rem;font-weight:700;margin:0 0 6px}
+  .trial-box .trial-title{margin:0;font-family:"Barlow Condensed",sans-serif;font-size:2.15rem;font-weight:700;text-transform:uppercase;line-height:1.05}
+  .trial-box .trial-sub{color:#e6dbc4;margin:8px 0 0;max-width:42rem}
+  .trial-box.expired{border-color:#a85a4d;background:linear-gradient(180deg,#33201b,var(--card))}
+  .trial-box.expired .trial-kicker{color:#f0c4bb}
+  .trial-box.paid{border-color:#5c7a47;background:linear-gradient(180deg,#26331f,var(--card))}
+  .trial-box.paid .trial-kicker{color:#b9d69c}
+  .trial-lock-note{
+    background:var(--danger-bg);border:1px solid #a85a4d;border-radius:14px;
+    padding:14px 16px;margin:0 0 18px;color:#f6ddd6;font-weight:600;
+  }
+  .settings-box.locked{border-color:#a85a4d}
+  .settings-box.locked input,.settings-box.locked select{opacity:.55}
 
   /* ---------- instalar / rodapé ---------- */
   .install{
@@ -445,7 +465,7 @@
     <button type="button" data-main="dono" aria-pressed="false">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M17 6l2.5 2.5M14 9l2 2"/></svg>
       <span class="mn-label">Dono</span>
-      <span class="mn-sub">Editar nome, cortes, valores e horários</span>
+      <span class="mn-sub">7 dias grátis · editar nome, cortes e horários</span>
     </button>
   </nav>
 </div>
@@ -491,7 +511,7 @@
   <section id="donoGate" class="hidden" style="padding-top:0">
     <div class="gate-box">
       <h2>Área do dono da barbearia</h2>
-      <p>É aqui que o dono edita tudo: <strong style="color:var(--text)">nome da barbearia, nomes e valores dos cortes, dias de funcionamento, hora que abre e hora que fecha</strong>. Primeiro entre ou crie sua conta aqui embaixo — depois toque em <strong style="color:var(--text)">“Sou o dono desta barbearia”</strong> para liberar a edição.</p>
+      <p><strong style="color:var(--gold-2)">7 dias de teste grátis para o dono da barbearia.</strong> É aqui que o dono edita tudo: <strong style="color:var(--text)">nome da barbearia, nomes e valores dos cortes, dias de funcionamento, hora que abre e hora que fecha</strong>. Primeiro entre ou crie sua conta aqui embaixo — depois toque em <strong style="color:var(--text)">“Sou o dono desta barbearia”</strong> para liberar a edição e começar os 7 dias de teste grátis.</p>
       <div class="gate-ctas">
         <button class="btn btn-gold" type="button" id="btnDonoLogin">Entrar</button>
         <button class="btn" type="button" id="btnDonoSignup">Criar conta do dono</button>
@@ -503,9 +523,9 @@
   <section id="donoClaim" class="hidden" style="padding-top:0">
     <div class="gate-box">
       <h2>Você é o dono desta barbearia?</h2>
-      <p>Toque no botão abaixo para liberar a edição na sua conta. Depois é só preencher tudinho: nome da barbearia, nomes e valores dos cortes, dias que abre, hora que abre e hora que fecha.</p>
+      <p><strong style="color:var(--gold-2)">Você tem 7 dias de teste grátis.</strong> Toque no botão abaixo para liberar a edição na sua conta e começar o teste. Depois é só preencher tudinho: nome da barbearia, nomes e valores dos cortes, dias que abre, hora que abre e hora que fecha.</p>
       <ul class="claim-steps">
-        <li><span class="n">1</span><span>Toque em <strong>“Sou o dono desta barbearia”</strong></span></li>
+        <li><span class="n">1</span><span>Toque em <strong>“Sou o dono desta barbearia”</strong> — seus 7 dias de teste grátis começam aí</span></li>
         <li><span class="n">2</span><span>Preencha o nome, os cortes e valores, os dias e os horários da sua barbearia</span></li>
         <li><span class="n">3</span><span>Toque em <strong>Salvar</strong> — os clientes já veem do seu jeito</span></li>
       </ul>
@@ -515,11 +535,16 @@
     </div>
   </section>
 
+  <!-- ===================== TESTE GRÁTIS / PLANO DO DONO ===================== -->
+  <section id="trialSection" class="hidden" style="padding-top:0" aria-live="polite">
+    <div class="trial-box" id="trialStatus"></div>
+  </section>
+
   <!-- ===================== PLANOS DO APLICATIVO (aba Dono) ===================== -->
   <section id="planosDono" class="hidden" style="padding-top:0" aria-labelledby="planosTitle">
     <div class="plans-box">
       <h2 id="planosTitle">Planos do aplicativo</h2>
-      <p class="plans-sub">Dono da barbearia: escolha o plano do seu aplicativo de agendamento e toque no botão para pagar. Quanto maior o período, menor o valor por mês.</p>
+      <p class="plans-sub">Dono da barbearia: você tem <strong style="color:var(--text)">7 dias de teste grátis</strong> para conhecer o aplicativo. Depois, escolha um plano e toque no botão para pagar — quanto maior o período, menor o valor por mês.</p>
       <div class="plans">
         <div class="plan">
           <span class="plan-name">Mensal</span>
@@ -681,6 +706,7 @@
     <div id="viewBarber" class="hidden">
       <div class="settings-box" id="settingsBox">
         <h3>Editar minha barbearia</h3>
+        <p class="trial-lock-note hidden" id="trialLockNote" role="alert"></p>
         <p class="settings-sub">Coloque o nome da sua barbearia, os <strong style="color:var(--text)">nomes e valores dos cortes</strong> e os horários em que você fica disponível: a hora que abre, a hora que fecha e os dias de funcionamento. O que você salvar aqui aparece na hora para os clientes agendarem.</p>
         <div class="form-msg" id="cfgMsg" role="alert"></div>
         <div class="field">
@@ -853,6 +879,142 @@
   if (clientMode) document.body.classList.add("client-mode");
   function isOwner(){
     return !!(profile && (profile.role === "barbeiro" || profile.role === "dono" || profile.role === "owner"));
+  }
+
+  /* ===== Teste grátis de 7 dias do dono / plano pago =====
+     profiles: trial_started_at, paid, plan, plan_expires_at.
+     O teste começa quando o dono reivindica a barbearia ou abre a aba
+     Dono logado como barbeiro ainda sem trial_started_at. Vencido o
+     teste sem pagamento, só a edição das configurações/cortes/valores
+     trava: os clientes seguem marcando horário normalmente. */
+  var TRIAL_DAYS = 7;
+  var trialStartInFlight = false;
+  function parseDateTime(v){
+    if (!v) return null;
+    var d = new Date(v);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function formatDM(d){ return pad(d.getDate()) + "/" + pad(d.getMonth() + 1); }
+  function formatDMY(d){ return formatDM(d) + "/" + d.getFullYear(); }
+  function planLabel(){
+    var raw = String((profile && profile.plan) || "").trim();
+    if (!raw) return "";
+    var low = raw.toLowerCase();
+    if (low.indexOf("mensal") >= 0 || low === "month" || low === "monthly") return "Mensal";
+    if (low.indexOf("trimestral") >= 0 || low.indexOf("quarter") >= 0) return "Trimestral";
+    if (low.indexOf("anual") >= 0 || low.indexOf("annual") >= 0 || low.indexOf("year") >= 0) return "Anual";
+    return raw.charAt(0).toUpperCase() + raw.slice(1);
+  }
+  function trialInfo(){
+    var now = new Date();
+    if (!profile) return { state:"unknown" };
+    var paid = profile.paid === true || profile.paid === "true" || profile.paid === 1;
+    var planEnd = parseDateTime(profile.plan_expires_at);
+    if (paid && (!planEnd || planEnd.getTime() > now.getTime()))
+      return { state:"paid", planEnd:planEnd };
+    if (paid && planEnd && planEnd.getTime() <= now.getTime())
+      return { state:"plan_expired", planEnd:planEnd };
+    var started = parseDateTime(profile.trial_started_at);
+    if (!started) return { state:"not_started" };
+    var end = new Date(started.getTime() + TRIAL_DAYS * 24 * 60 * 60 * 1000);
+    if (now.getTime() < end.getTime()){
+      var daysLeft = Math.ceil((end.getTime() - now.getTime()) / (24 * 60 * 60 * 1000));
+      if (daysLeft > TRIAL_DAYS) daysLeft = TRIAL_DAYS;
+      if (daysLeft < 1) daysLeft = 1;
+      return { state:"trial", started:started, end:end, daysLeft:daysLeft };
+    }
+    return { state:"expired", started:started, end:end };
+  }
+  function ownerCanEdit(){
+    var st = trialInfo().state;
+    /* not_started: o teste está sendo gravado agora (ensureTrialStarted). */
+    return st === "trial" || st === "paid" || st === "not_started" || st === "unknown";
+  }
+  function renderTrialStatus(){
+    var box = $("trialStatus");
+    if (!box) return;
+    var info = trialInfo(), kicker = "", title = "", sub = "", cls = "trial-box";
+    if (info.state === "trial"){
+      kicker = "Teste grátis do dono";
+      title = "Teste grátis: " + (info.daysLeft === 1 ? "falta 1 dia" : "faltam " + info.daysLeft + " dias") +
+        " (até " + formatDM(info.end) + ")";
+      sub = "Aproveite os 7 dias de teste grátis: você pode editar o nome da barbearia, os cortes, os valores, os dias e os horários normalmente. Depois do teste, assine um plano aqui embaixo para continuar editando.";
+    } else if (info.state === "paid"){
+      cls += " paid";
+      kicker = "Plano do aplicativo";
+      title = "Plano ativo" + (planLabel() ? ": " + planLabel() : "") +
+        (info.planEnd ? " (válido até " + formatDMY(info.planEnd) + ")" : "");
+      sub = "Sua edição está liberada: nome da barbearia, cortes, valores, dias e horários. Obrigado por assinar!";
+    } else if (info.state === "expired" || info.state === "plan_expired"){
+      cls += " expired";
+      kicker = info.state === "expired" ? "Teste grátis encerrado" : "Plano vencido";
+      title = info.state === "expired"
+        ? "Seu teste grátis de 7 dias terminou"
+        : "Seu plano venceu em " + formatDM(info.planEnd);
+      sub = "A edição do nome, dos cortes, dos valores e dos horários está travada. Assine um plano aqui embaixo para liberar a edição de novo. Seus clientes continuam podendo marcar horário normalmente pelo link do cliente.";
+    } else {
+      kicker = "Teste grátis do dono";
+      title = "7 dias de teste grátis";
+      sub = "Seu teste grátis de 7 dias está começando agora. Você pode editar o nome da barbearia, os cortes, os valores, os dias e os horários normalmente.";
+    }
+    box.className = cls;
+    box.innerHTML = '<p class="trial-kicker">' + esc(kicker) + '</p>' +
+      '<h2 class="trial-title">' + esc(title) + '</h2>' +
+      '<p class="trial-sub">' + esc(sub) + '</p>';
+    applyTrialLock();
+  }
+  /* Trava só a edição das configurações/cortes/valores quando o teste
+     (ou o plano) venceu sem pagamento. Agenda e clientes não mudam. */
+  function applyTrialLock(){
+    var box = $("settingsBox");
+    if (!box) return;
+    var locked = isOwner() && !ownerCanEdit();
+    box.classList.toggle("locked", locked);
+    Array.prototype.forEach.call(
+      box.querySelectorAll("input, select, button"),
+      function(el){ el.disabled = locked; }
+    );
+    var note = $("trialLockNote");
+    if (note){
+      note.classList.toggle("hidden", !locked);
+      if (locked){
+        var info = trialInfo();
+        note.textContent = (info.state === "plan_expired"
+          ? "Seu plano venceu em " + formatDM(info.planEnd) + ". "
+          : "Seu teste grátis de 7 dias terminou. ") +
+          "Para editar o nome, os cortes, os valores e os horários de novo, assine um plano na seção “Planos do aplicativo”, aqui na aba Dono. Seus clientes continuam marcando horário normalmente.";
+      }
+    }
+    var save = $("btnSaveSettings");
+    if (save && !save.querySelector(".spin")){
+      save.textContent = locked
+        ? "Teste vencido — assine um plano para editar"
+        : "Salvar configurações, cortes e valores";
+    }
+  }
+  function ensureTrialStarted(){
+    if (clientMode || !sb || !user || !profile || !isOwner()) return;
+    if (parseDateTime(profile.trial_started_at) || trialStartInFlight) return;
+    trialStartInFlight = true;
+    var nowIso = new Date().toISOString();
+    sb.from("profiles").update({ trial_started_at: nowIso }).eq("id", user.id)
+      .select("*").maybeSingle()
+      .then(function(res){
+        trialStartInFlight = false;
+        if (!res.error && res.data) profile = res.data;
+        else if (!res.error && profile) profile.trial_started_at = nowIso;
+        renderTrialStatus();
+      })
+      .catch(function(){
+        trialStartInFlight = false;
+        renderTrialStatus();
+      });
+  }
+  function trialLockedMsg(){
+    var info = trialInfo();
+    return info.state === "plan_expired"
+      ? "Seu plano venceu. Assine um plano na aba Dono para voltar a editar."
+      : "Seu teste grátis de 7 dias terminou. Assine um plano na aba Dono para voltar a editar.";
   }
 
   /* ===== Utilidades ===== */
@@ -1406,6 +1568,7 @@
         '<button class="btn btn-danger btn-remove" type="button" data-remove-svc="' + i + '" aria-label="Remover ' + esc(s.name || "este serviço") + '">Remover</button>' +
       '</div>';
     }).join("");
+    applyTrialLock();
   }
   /* O que está digitado agora, sem mexer nos valores (para adicionar/remover). */
   function readServiceEditorRaw(){
@@ -1428,6 +1591,7 @@
   $("svcEditList").addEventListener("click", function(e){
     var btn = e.target.closest ? e.target.closest("[data-remove-svc]") : null;
     if (!btn) return;
+    if (!ownerCanEdit()){ cfgMsg(trialLockedMsg()); toast(trialLockedMsg(), true); return; }
     var rows = readServiceEditorRaw();
     if (rows.length <= 1){
       cfgMsg("Precisa ter pelo menos um corte/serviço. Se quiser trocar, mude o nome e o valor deste aqui.");
@@ -1443,6 +1607,7 @@
   });
   $("svcEditList").addEventListener("input", updateCfgPreview);
   $("btnAddService").addEventListener("click", function(){
+    if (!ownerCanEdit()){ cfgMsg(trialLockedMsg()); toast(trialLockedMsg(), true); return; }
     var rows = readServiceEditorRaw();
     if (rows.length >= MAX_SERVICES){
       cfgMsg("Você já tem " + MAX_SERVICES + " serviços, que é o máximo da lista.");
@@ -1517,6 +1682,7 @@
       cb.checked = settings.open_days.indexOf(+cb.value) >= 0;
     });
     updateCfgPreview();
+    applyTrialLock();
   }
   ["cfgName","cfgOpen","cfgClose","cfgSlot"].forEach(function(id){
     $(id).addEventListener("input", updateCfgPreview);
@@ -1529,6 +1695,12 @@
   $("btnSaveSettings").addEventListener("click", function(){
     if (!sb || !user) return;
     if (!isOwner()){ cfgMsg("Esta conta ainda não é a dona da barbearia. Toque em “Sou o dono desta barbearia” para liberar a edição."); return; }
+    if (!ownerCanEdit()){
+      cfgMsg(trialLockedMsg());
+      toast(trialLockedMsg(), true);
+      $("planosDono").scrollIntoView({ behavior:"smooth", block:"start" });
+      return;
+    }
     var cfg = readCfgForm(), err = cfgError(cfg);
     if (err){ cfgMsg(err); toast(err, true); return; }
     var btn = this;
@@ -1570,7 +1742,7 @@
     $("authSection").classList.toggle("hidden", logged && !recoveryMode);
     if (tab === "dono"){
       $("authTitle").textContent = "Entre para editar sua barbearia";
-      $("authSub").textContent = "Dono: entre ou crie sua conta e depois toque em “Sou o dono desta barbearia” para preencher nome, cortes, valores, dias e horários.";
+      $("authSub").textContent = "Dono: você tem 7 dias de teste grátis. Entre ou crie sua conta e depois toque em “Sou o dono desta barbearia” para preencher nome, cortes, valores, dias e horários.";
     } else if (tab === "agendamentos"){
       $("authTitle").textContent = "Entre para ver os agendamentos";
       $("authSub").textContent = "Com sua conta você vê os horários marcados e pode cancelar quando precisar.";
@@ -1583,6 +1755,8 @@
     $("donoClaim").classList.toggle("hidden", !(tab === "dono" && logged && !owner));
     /* Planos e valores bem visíveis para o dono, logado ou não — nunca no link do cliente. */
     $("planosDono").classList.toggle("hidden", clientMode || tab !== "dono");
+    /* Situação do teste/plano bem visível na aba Dono (só para o dono logado). */
+    $("trialSection").classList.toggle("hidden", !(tab === "dono" && logged && owner));
     var showApp = logged && (tab === "clientes" || tab === "agendamentos" || (tab === "dono" && owner));
     $("appSection").classList.toggle("hidden", !showApp);
     $("viewBook").classList.toggle("hidden", tab !== "clientes");
@@ -1611,7 +1785,12 @@
     }
     if (logged && tab === "clientes") loadTimes();
     if (logged && tab === "agendamentos"){ if (owner) loadBarber(); else loadMine(); }
-    if (logged && tab === "dono" && owner){ fillSettingsForm(); loadBarber(); }
+    if (logged && tab === "dono" && owner){
+      ensureTrialStarted();
+      renderTrialStatus();
+      fillSettingsForm();
+      loadBarber();
+    }
     if (scroll) $("mainNav").scrollIntoView({ behavior:"smooth", block:"start" });
   }
   /* Compatibilidade com chamadas antigas internas. */
@@ -1643,7 +1822,7 @@
     var btn = this;
     confirmModal(
       "Você é o dono desta barbearia?",
-      "Sua conta vai virar a conta do dono e você vai poder editar o nome, os cortes e valores, os dias e os horários da barbearia. Só a primeira conta consegue isso.",
+      "Sua conta vai virar a conta do dono, seus 7 dias de teste grátis começam agora e você vai poder editar o nome, os cortes e valores, os dias e os horários da barbearia. Só a primeira conta consegue isso.",
       "Sim, sou o dono",
       function(){
         setBusy(btn, true, "Liberando edição…"); claimMsg("");
@@ -1655,7 +1834,7 @@
             return;
           }
           if (res.data === true){
-            toast("Pronto! Agora você é o dono. Preencha sua barbearia aqui embaixo.");
+            toast("Pronto! Agora você é o dono e seus 7 dias de teste grátis começaram. Preencha sua barbearia aqui embaixo.");
             fetchProfile(function(){ showMain("dono", true); });
           } else {
             claimMsg("Esta barbearia já tem um dono cadastrado, então esta conta não pode editar. Se você é o dono, entre com a conta que foi cadastrada como dona. Se ainda não criou a conta do dono, saia desta conta e crie/entrar com o e-mail certo.");
