@@ -101,7 +101,7 @@
 
   /* ---------- serviços ---------- */
   .services{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-  @media(min-width:760px){.services{grid-template-columns:repeat(4,1fr)}}
+  @media(min-width:760px){.services{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
   .service{
     text-align:left;background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
     padding:18px 16px;color:var(--text);display:flex;flex-direction:column;gap:4px;width:100%;
@@ -260,6 +260,20 @@
   .day-check input{width:19px;height:19px;accent-color:var(--gold);margin:0;cursor:pointer}
   .day-check:has(input:checked){border-color:var(--gold);background:var(--card2);color:var(--text)}
   .cfg-preview{background:var(--bg2);border:1px dashed var(--gold-dark);border-radius:12px;padding:12px 14px;color:#e6dbc4;margin:4px 0 16px}
+  /* ---------- cortes e valores (aba Dono) ---------- */
+  .svc-edit-box{background:var(--bg2);border:1px solid var(--gold-dark);border-radius:16px;padding:18px 16px;margin:6px 0 20px}
+  .svc-edit-box h4{margin:0;font-family:"Barlow Condensed",sans-serif;font-size:1.55rem;font-weight:700;text-transform:uppercase;line-height:1.1;color:var(--gold-2)}
+  .svc-edit-box .svc-edit-sub{color:var(--muted);margin:6px 0 16px}
+  .svc-edit-list{display:grid;gap:10px;margin-bottom:12px}
+  .svc-edit-row{display:grid;gap:10px;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:14px}
+  @media(min-width:640px){.svc-edit-row{grid-template-columns:1fr 160px auto;align-items:end}}
+  .svc-edit-row .field{margin:0}
+  .svc-edit-row .field label{font-size:.88rem;color:var(--muted)}
+  .svc-edit-row .btn-remove{min-height:50px}
+  @media(max-width:639px){.svc-edit-row .btn-remove{width:100%}}
+  .btn-add-svc{width:100%;padding:14px 18px;border-style:dashed;border-color:var(--gold-dark);color:var(--gold-2);background:transparent;font-size:1.02rem}
+  .btn-add-svc:hover{background:var(--card2)}
+  .svc-edit-hint{color:var(--faint);font-size:.88rem;margin:10px 0 0}
   .barber-agenda-title{font-size:1.7rem;text-transform:uppercase;margin:0 0 14px}
 
   /* ---------- menu principal: Clientes / Agendamentos / Dono ---------- */
@@ -394,7 +408,7 @@
     <button type="button" data-main="dono" aria-pressed="false">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M17 6l2.5 2.5M14 9l2 2"/></svg>
       <span class="mn-label">Dono</span>
-      <span class="mn-sub">Editar a barbearia: nome, dias e horários</span>
+      <span class="mn-sub">Editar nome, cortes, valores e horários</span>
     </button>
   </nav>
 </div>
@@ -440,7 +454,7 @@
   <section id="donoGate" class="hidden" style="padding-top:0">
     <div class="gate-box">
       <h2>Área do dono da barbearia</h2>
-      <p>É aqui que o dono edita tudo: <strong style="color:var(--text)">nome da barbearia, dias de funcionamento, hora que abre e hora que fecha</strong>. Primeiro entre ou crie sua conta aqui embaixo — depois toque em <strong style="color:var(--text)">“Sou o dono desta barbearia”</strong> para liberar a edição.</p>
+      <p>É aqui que o dono edita tudo: <strong style="color:var(--text)">nome da barbearia, nomes e valores dos cortes, dias de funcionamento, hora que abre e hora que fecha</strong>. Primeiro entre ou crie sua conta aqui embaixo — depois toque em <strong style="color:var(--text)">“Sou o dono desta barbearia”</strong> para liberar a edição.</p>
       <div class="gate-ctas">
         <button class="btn btn-gold" type="button" id="btnDonoLogin">Entrar</button>
         <button class="btn" type="button" id="btnDonoSignup">Criar conta do dono</button>
@@ -452,10 +466,10 @@
   <section id="donoClaim" class="hidden" style="padding-top:0">
     <div class="gate-box">
       <h2>Você é o dono desta barbearia?</h2>
-      <p>Toque no botão abaixo para liberar a edição na sua conta. Depois é só preencher tudinho: nome da barbearia, dias que abre, hora que abre e hora que fecha.</p>
+      <p>Toque no botão abaixo para liberar a edição na sua conta. Depois é só preencher tudinho: nome da barbearia, nomes e valores dos cortes, dias que abre, hora que abre e hora que fecha.</p>
       <ul class="claim-steps">
         <li><span class="n">1</span><span>Toque em <strong>“Sou o dono desta barbearia”</strong></span></li>
-        <li><span class="n">2</span><span>Preencha o nome, os dias e os horários da sua barbearia</span></li>
+        <li><span class="n">2</span><span>Preencha o nome, os cortes e valores, os dias e os horários da sua barbearia</span></li>
         <li><span class="n">3</span><span>Toque em <strong>Salvar</strong> — os clientes já veem do seu jeito</span></li>
       </ul>
       <div class="form-msg" id="claimMsg" role="alert"></div>
@@ -596,11 +610,18 @@
     <div id="viewBarber" class="hidden">
       <div class="settings-box" id="settingsBox">
         <h3>Editar minha barbearia</h3>
-        <p class="settings-sub">Coloque o nome da sua barbearia e os horários em que você fica disponível: a hora que abre, a hora que fecha e os dias de funcionamento. O que você salvar aqui aparece na hora para os clientes agendarem.</p>
+        <p class="settings-sub">Coloque o nome da sua barbearia, os <strong style="color:var(--text)">nomes e valores dos cortes</strong> e os horários em que você fica disponível: a hora que abre, a hora que fecha e os dias de funcionamento. O que você salvar aqui aparece na hora para os clientes agendarem.</p>
         <div class="form-msg" id="cfgMsg" role="alert"></div>
         <div class="field">
           <label for="cfgName">Nome da barbearia</label>
           <input id="cfgName" type="text" maxlength="60" placeholder="Ex.: Barbearia do Zé" autocomplete="organization" />
+        </div>
+        <div class="svc-edit-box" id="svcEditBox">
+          <h4>Cortes e valores</h4>
+          <p class="svc-edit-sub">Mude o <strong style="color:var(--text)">nome de cada corte/serviço</strong> e o <strong style="color:var(--text)">valor em R$</strong>. Você também pode adicionar um serviço novo ou remover um que não faz mais. Depois toque em <strong style="color:var(--text)">Salvar</strong> lá embaixo — o cliente já vê os cortes e preços do seu jeito ao agendar.</p>
+          <div class="svc-edit-list" id="svcEditList"></div>
+          <button class="btn btn-add-svc" type="button" id="btnAddService">+ Adicionar outro corte/serviço</button>
+          <p class="svc-edit-hint">Precisa ter pelo menos um serviço, com nome preenchido e valor de R$ 0 para cima.</p>
         </div>
         <div class="settings-grid">
           <div class="field">
@@ -634,7 +655,7 @@
           <div class="hint">Marque os dias em que você atende. Nos dias desmarcados, o cliente vê “Fechado” e não consegue agendar.</div>
         </div>
         <p class="cfg-preview" id="cfgPreview"></p>
-        <button class="btn btn-gold btn-block" type="button" id="btnSaveSettings">Salvar configurações</button>
+        <button class="btn btn-gold btn-block" type="button" id="btnSaveSettings">Salvar configurações, cortes e valores</button>
       </div>
 
       <h3 class="barber-agenda-title" id="barberAgendaTitle">Clientes marcados</h3>
@@ -668,7 +689,7 @@
 <footer>
   <div class="f-brand" id="footerBrand">Barbearia</div>
   <p id="footerHours">Segunda a sábado, das 9h às 19h · Domingo fechado</p>
-  <p>Corte R$ 35 · Barba R$ 25 · Corte + Barba R$ 50 · Sobrancelha R$ 15</p>
+  <p id="footerServices">Corte R$ 35 · Barba R$ 25 · Corte + Barba R$ 50 · Sobrancelha R$ 15</p>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -691,25 +712,56 @@
   /* ===== Configuração (ajuste aqui depois: nome, serviços, horários) ===== */
   var SUPABASE_URL = "https://qnwngvcuuggpbyhcxzuy.supabase.co";
   var SUPABASE_KEY = "sb_publishable_L150V8jWAyIaBZ1F3J4Dbw_HKeKwKG8"; /* chave pública */
-  var SERVICES = [
-    { name:"Corte",         price:35, desc:"Tesoura ou máquina, do seu jeito.", icon:"scissors" },
-    { name:"Barba",         price:25, desc:"Barba desenhada e alinhada na navalha.", icon:"razor" },
-    { name:"Corte + Barba", price:50, desc:"O completo: cabelo e barba no capricho.", icon:"combo" },
-    { name:"Sobrancelha",   price:15, desc:"Limpeza e desenho da sobrancelha.", icon:"brow" }
+  /* Cortes padrão, usados até o dono salvar os dele em shop_settings.services. */
+  var DEFAULT_SERVICES = [
+    { name:"Corte",         price:35 },
+    { name:"Barba",         price:25 },
+    { name:"Corte + Barba", price:50 },
+    { name:"Sobrancelha",   price:15 }
   ];
+  var MAX_SERVICES = 20;
+  /* Descrição/ícone do cartão conforme o nome que o dono colocar. */
+  function makeService(name, price){
+    var n = String(name || "").trim();
+    var low = n.toLowerCase();
+    var desc = "Atendimento na barbearia, no capricho.", icon = "scissors";
+    if (low.indexOf("sobrancelha") >= 0){ desc = "Limpeza e desenho da sobrancelha."; icon = "brow"; }
+    else if (low.indexOf("corte") >= 0 && low.indexOf("barba") >= 0){ desc = "O completo: cabelo e barba no capricho."; icon = "combo"; }
+    else if (low.indexOf("barba") >= 0){ desc = "Barba desenhada e alinhada na navalha."; icon = "razor"; }
+    else if (low.indexOf("corte") >= 0 || low.indexOf("cabelo") >= 0 || low.indexOf("degrad") >= 0){ desc = "Tesoura ou máquina, do seu jeito."; icon = "scissors"; }
+    return { name:n, price:Math.round(Number(price || 0) * 100) / 100, desc:desc, icon:icon };
+  }
+  function defaultServices(){
+    return DEFAULT_SERVICES.map(function(s){ return makeService(s.name, s.price); });
+  }
+  /* Lista vinda do banco (shop_settings.services): só vale se tiver pelo menos
+     um serviço com nome e valor válido; senão volta para o padrão. */
+  function normalizeServices(raw){
+    if (!Array.isArray(raw) || !raw.length) return null;
+    var out = [];
+    for (var i = 0; i < raw.length && out.length < MAX_SERVICES; i++){
+      var item = raw[i] || {};
+      var name = String(item.name || "").trim().slice(0, 60);
+      var price = Number(item.price);
+      if (!name || !isFinite(price) || price < 0) continue;
+      out.push(makeService(name, price));
+    }
+    return out.length ? out : null;
+  }
+  var services = defaultServices();
   var DAYS_AHEAD = 14;   /* dias mostrados para agendar */
   /* Padrão usado até o barbeiro salvar as configurações dele (tabela shop_settings). */
   var DEFAULT_SETTINGS = { shop_name:"Barbearia", open_time:"09:00", close_time:"19:00", slot_minutes:60, open_days:[1,2,3,4,5,6] };
   var settings = { shop_name:DEFAULT_SETTINGS.shop_name, open_time:DEFAULT_SETTINGS.open_time,
                    close_time:DEFAULT_SETTINGS.close_time, slot_minutes:DEFAULT_SETTINGS.slot_minutes,
-                   open_days:DEFAULT_SETTINGS.open_days.slice() };
+                   open_days:DEFAULT_SETTINGS.open_days.slice(), services:defaultServices() };
 
   var sb = null;
   try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch(e){ sb = null; }
 
   /* ===== Estado ===== */
   var user = null, profile = null;
-  var selService = SERVICES[2]; /* Corte + Barba */
+  var selService = services[2]; /* Corte + Barba */
   var selDate = null;           /* "AAAA-MM-DD" */
   var selTime = null;           /* "HH:00" */
   var occupied = {};            /* horário -> true */
@@ -856,8 +908,8 @@
 
   /* ===== Serviços ===== */
   function renderServices(){
-    var html = SERVICES.map(function(s, i){
-      return '<button type="button" class="service' + (selService && selService.name === s.name ? " selected" : "") + '" data-service="' + i + '" aria-pressed="' + (selService && selService.name === s.name) + '">' +
+    var html = services.map(function(s, i){
+      return '<button type="button" class="service' + (selService === s ? " selected" : "") + '" data-service="' + i + '" aria-pressed="' + (selService === s) + '">' +
         '<span class="s-icon">' + serviceIcon(s.icon) + '</span>' +
         '<span class="s-name">' + esc(s.name) + '</span>' +
         '<span class="s-desc">' + esc(s.desc) + '</span>' +
@@ -869,7 +921,7 @@
     $("serviceGridBook").innerHTML = html;
     Array.prototype.forEach.call(document.querySelectorAll("[data-service]"), function(btn){
       btn.addEventListener("click", function(){
-        selService = SERVICES[+btn.getAttribute("data-service")];
+        selService = services[+btn.getAttribute("data-service")];
         renderServices();
         updateSummary();
         if (!user){
@@ -1186,11 +1238,35 @@
     return {
       shop_name: name || DEFAULT_SETTINGS.shop_name,
       open_time: open, close_time: close, slot_minutes: slot,
-      open_days: days.length ? days : DEFAULT_SETTINGS.open_days.slice()
+      open_days: days.length ? days : DEFAULT_SETTINGS.open_days.slice(),
+      services: normalizeServices(row.services) || defaultServices()
     };
   }
 
+  /* Passa os cortes salvos pelo dono para a apresentação e para o agendamento,
+     mantendo o serviço que o cliente já tinha escolhido (se ainda existir). */
+  function syncServicesFromSettings(){
+    var prevName = selService ? selService.name : "";
+    var list = normalizeServices(settings.services) || defaultServices();
+    services = list;
+    selService = null;
+    for (var i = 0; i < services.length; i++){
+      if (services[i].name === prevName){ selService = services[i]; break; }
+    }
+    if (!selService){
+      for (var j = 0; j < services.length; j++){
+        if (services[j].name === "Corte + Barba"){ selService = services[j]; break; }
+      }
+    }
+    if (!selService) selService = services[0];
+    renderServices();
+    $("footerServices").textContent = services.map(function(s){
+      return s.name + " " + money(s.price).replace(",00", "");
+    }).join(" · ");
+  }
+
   function applySettingsToUI(){
+    syncServicesFromSettings();
     document.title = settings.shop_name + " — Agende seu horário";
     $("brandName").textContent = settings.shop_name;
     $("footerBrand").textContent = settings.shop_name;
@@ -1228,6 +1304,76 @@
     m.className = "form-msg " + (ok ? "ok" : "err");
     m.textContent = msg;
   }
+  /* ----- Editor de cortes e valores (aba Dono) ----- */
+  function priceInputValue(price){
+    if (price === "" || price == null) return "";
+    if (typeof price === "string") return price;
+    var n = Number(price);
+    return isFinite(n) ? n.toFixed(2).replace(".", ",") : "";
+  }
+  function renderServiceEditor(list){
+    var rows = (list && list.length) ? list : [{ name:"", price:"" }];
+    $("svcEditList").innerHTML = rows.map(function(s, i){
+      return '<div class="svc-edit-row">' +
+        '<div class="field"><label for="svcName' + i + '">Nome do corte/serviço</label>' +
+          '<input id="svcName' + i + '" class="svc-name" type="text" maxlength="60" placeholder="Ex.: Corte degradê" value="' + esc(s.name || "") + '" /></div>' +
+        '<div class="field"><label for="svcPrice' + i + '">Valor (R$)</label>' +
+          '<input id="svcPrice' + i + '" class="svc-price" type="text" inputmode="decimal" placeholder="0,00" value="' + esc(priceInputValue(s.price)) + '" /></div>' +
+        '<button class="btn btn-danger btn-remove" type="button" data-remove-svc="' + i + '" aria-label="Remover ' + esc(s.name || "este serviço") + '">Remover</button>' +
+      '</div>';
+    }).join("");
+  }
+  /* O que está digitado agora, sem mexer nos valores (para adicionar/remover). */
+  function readServiceEditorRaw(){
+    var out = [];
+    Array.prototype.forEach.call($("svcEditList").querySelectorAll(".svc-edit-row"), function(row){
+      out.push({
+        name: row.querySelector(".svc-name").value,
+        price: row.querySelector(".svc-price").value
+      });
+    });
+    return out;
+  }
+  function parsePriceInput(v){
+    var s = String(v == null ? "" : v).replace(/R\$/gi, "").replace(/\s+/g, "");
+    if (!s) return NaN;
+    if (s.indexOf(",") >= 0) s = s.replace(/\./g, "").replace(",", ".");
+    var n = Number(s);
+    return isFinite(n) ? Math.round(n * 100) / 100 : NaN;
+  }
+  $("svcEditList").addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-remove-svc]") : null;
+    if (!btn) return;
+    var rows = readServiceEditorRaw();
+    if (rows.length <= 1){
+      cfgMsg("Precisa ter pelo menos um corte/serviço. Se quiser trocar, mude o nome e o valor deste aqui.");
+      toast("Precisa ter pelo menos um serviço.", true);
+      return;
+    }
+    var removed = rows.splice(+btn.getAttribute("data-remove-svc"), 1)[0];
+    renderServiceEditor(rows);
+    cfgMsg("");
+    updateCfgPreview();
+    toast((removed && removed.name.trim() ? "“" + removed.name.trim() + "” removido. " : "Serviço removido. ") +
+      "Toque em Salvar para valer para os clientes.");
+  });
+  $("svcEditList").addEventListener("input", updateCfgPreview);
+  $("btnAddService").addEventListener("click", function(){
+    var rows = readServiceEditorRaw();
+    if (rows.length >= MAX_SERVICES){
+      cfgMsg("Você já tem " + MAX_SERVICES + " serviços, que é o máximo da lista.");
+      toast("Limite de " + MAX_SERVICES + " serviços atingido.", true);
+      return;
+    }
+    rows.push({ name:"", price:"" });
+    renderServiceEditor(rows);
+    cfgMsg("");
+    updateCfgPreview();
+    var names = $("svcEditList").querySelectorAll(".svc-name");
+    var last = names[names.length - 1];
+    if (last){ last.focus(); last.scrollIntoView({ behavior:"smooth", block:"center" }); }
+  });
+
   function readCfgForm(){
     var days = [];
     Array.prototype.forEach.call($("cfgDays").querySelectorAll("input[type=checkbox]"), function(cb){
@@ -1238,11 +1384,28 @@
       open_time: $("cfgOpen").value,
       close_time: $("cfgClose").value,
       slot_minutes: +$("cfgSlot").value,
-      open_days: days
+      open_days: days,
+      services: readServiceEditorRaw().map(function(s){
+        return { name: s.name.trim(), price: parsePriceInput(s.price) };
+      })
     };
   }
   function cfgError(cfg){
     if (cfg.shop_name.length < 2) return "Coloque o nome da sua barbearia.";
+    if (!cfg.services || !cfg.services.length)
+      return "Adicione pelo menos um corte/serviço, com nome e valor.";
+    var seen = {};
+    for (var i = 0; i < cfg.services.length; i++){
+      var s = cfg.services[i];
+      if (!s.name)
+        return "Coloque o nome de todos os cortes/serviços. Tem um serviço sem nome na lista de cortes e valores.";
+      if (!isFinite(s.price) || s.price < 0)
+        return "Coloque um valor válido para “" + s.name + "”: R$ 0 ou mais (ex.: 35 ou 35,50).";
+      var key = s.name.toLowerCase();
+      if (seen[key])
+        return "Tem dois serviços com o nome “" + s.name + "”. Mude um deles para o cliente não confundir.";
+      seen[key] = true;
+    }
     if (!cfg.open_time) return "Coloque a hora que a barbearia abre.";
     if (!cfg.close_time) return "Coloque a hora que a barbearia fecha.";
     if (timeToMin(cfg.open_time) >= timeToMin(cfg.close_time))
@@ -1253,13 +1416,16 @@
   function updateCfgPreview(){
     var cfg = readCfgForm(), err = cfgError(cfg);
     $("cfgPreview").textContent = err
-      ? "Para o cliente vai aparecer assim que estiver tudo certo: nome da barbearia, dias e horários de funcionamento."
-      : "Para o cliente vai aparecer: " + cfg.shop_name + " · " + daysSummary(cfg.open_days).toLowerCase() +
+      ? err
+      : "Para o cliente vai aparecer: " + cfg.shop_name + " · " +
+        cfg.services.map(function(s){ return s.name + " " + money(s.price).replace(",00", ""); }).join(" · ") +
+        " · " + daysSummary(cfg.open_days).toLowerCase() +
         ", das " + timeLabel(cfg.open_time) + " às " + timeLabel(cfg.close_time) +
         " · atendimento de " + slotLabel(cfg.slot_minutes) + ".";
   }
   function fillSettingsForm(){
     $("cfgName").value = settings.shop_name;
+    renderServiceEditor(normalizeServices(settings.services) || defaultServices());
     $("cfgOpen").value = settings.open_time;
     $("cfgClose").value = settings.close_time;
     $("cfgSlot").value = String(settings.slot_minutes);
@@ -1293,10 +1459,11 @@
         }
         settings = normalizeSettings(res.data) || cfg;
         applySettingsToUI();
-        cfgMsg("Configurações salvas! A " + settings.shop_name + " agora aparece para os clientes " +
-          daysSummary(settings.open_days).toLowerCase() + ", das " + timeLabel(settings.open_time) +
+        cfgMsg("Tudo salvo! A " + settings.shop_name + " agora aparece para os clientes com os cortes e valores que você colocou (" +
+          services.map(function(s){ return s.name + " " + money(s.price).replace(",00", ""); }).join(" · ") +
+          "), " + daysSummary(settings.open_days).toLowerCase() + ", das " + timeLabel(settings.open_time) +
           " às " + timeLabel(settings.close_time) + ".", true);
-        toast("Configurações da barbearia salvas!");
+        toast("Configurações, cortes e valores salvos!");
       })
       .catch(function(e){ setBusy(btn, false); cfgMsg(translateError(e)); });
   });
@@ -1318,7 +1485,7 @@
     $("authSection").classList.toggle("hidden", logged && !recoveryMode);
     if (tab === "dono"){
       $("authTitle").textContent = "Entre para editar sua barbearia";
-      $("authSub").textContent = "Dono: entre ou crie sua conta e depois toque em “Sou o dono desta barbearia” para preencher nome, dias e horários.";
+      $("authSub").textContent = "Dono: entre ou crie sua conta e depois toque em “Sou o dono desta barbearia” para preencher nome, cortes, valores, dias e horários.";
     } else if (tab === "agendamentos"){
       $("authTitle").textContent = "Entre para ver os agendamentos";
       $("authSub").textContent = "Com sua conta você vê os horários marcados e pode cancelar quando precisar.";
@@ -1343,7 +1510,7 @@
       var name = (profile && profile.name) || (user.user_metadata && user.user_metadata.name) || user.email || "";
       if (tab === "dono"){
         $("appGreeting").innerHTML = "Área do dono" + (owner ? '<span class="role-badge">Dono</span>' : "");
-        $("appSub").textContent = "Preencha o nome da barbearia, os dias, a hora que abre e a hora que fecha. Depois toque em Salvar.";
+        $("appSub").textContent = "Preencha o nome da barbearia, os nomes e valores dos cortes, os dias, a hora que abre e a hora que fecha. Depois toque em Salvar.";
       } else if (tab === "agendamentos"){
         $("appGreeting").textContent = "Agendamentos";
         $("appSub").textContent = owner
@@ -1389,7 +1556,7 @@
     var btn = this;
     confirmModal(
       "Você é o dono desta barbearia?",
-      "Sua conta vai virar a conta do dono e você vai poder editar o nome, os dias e os horários da barbearia. Só a primeira conta consegue isso.",
+      "Sua conta vai virar a conta do dono e você vai poder editar o nome, os cortes e valores, os dias e os horários da barbearia. Só a primeira conta consegue isso.",
       "Sim, sou o dono",
       function(){
         setBusy(btn, true, "Liberando edição…"); claimMsg("");
