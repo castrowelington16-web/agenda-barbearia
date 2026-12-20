@@ -262,6 +262,39 @@
   .cfg-preview{background:var(--bg2);border:1px dashed var(--gold-dark);border-radius:12px;padding:12px 14px;color:#e6dbc4;margin:4px 0 16px}
   .barber-agenda-title{font-size:1.7rem;text-transform:uppercase;margin:0 0 14px}
 
+  /* ---------- menu principal: Clientes / Agendamentos / Dono ---------- */
+  .main-nav{scroll-margin-top:78px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:22px 0 4px}
+  .main-nav button{
+    min-width:0;overflow:hidden;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;color:var(--text);
+    padding:16px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;
+    min-height:104px;transition:border-color .15s,background .15s;
+  }
+  .main-nav button svg{color:var(--gold);margin-bottom:4px}
+  .main-nav .mn-label{font-family:"Barlow Condensed",sans-serif;font-size:1.45rem;font-weight:700;text-transform:uppercase;line-height:1.05;max-width:100%;overflow-wrap:break-word}
+  .main-nav .mn-sub{color:var(--muted);font-size:.84rem;line-height:1.3}
+  .main-nav button:hover{border-color:var(--gold-dark)}
+  .main-nav button.active{background:linear-gradient(180deg,var(--gold-2),var(--gold));border-color:var(--gold-dark);color:#241b08}
+  .main-nav button.active svg{color:#241b08}
+  .main-nav button.active .mn-sub{color:#5c4712}
+  @media(max-width:480px){
+    .main-nav{gap:8px}
+    .main-nav button{padding:14px 4px 12px;min-height:98px}
+    .main-nav .mn-label{font-size:.94rem;letter-spacing:-.01em}
+    .main-nav .mn-sub{font-size:.76rem}
+  }
+  .gate-box{background:var(--card);border:1px solid var(--gold-dark);border-radius:20px;padding:26px 20px;margin-top:28px}
+  @media(min-width:760px){.gate-box{padding:32px}}
+  .gate-box h2{margin:0;font-size:2.1rem;text-transform:uppercase;line-height:1.05}
+  .gate-box p{color:var(--muted);max-width:38rem}
+  .gate-box .gate-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .gate-box .gate-ctas .btn{padding:13px 24px;font-size:1.02rem}
+  .claim-steps{margin:16px 0 20px;padding:0;list-style:none;display:grid;gap:10px;color:#e6dbc4}
+  .claim-steps li{display:flex;gap:10px;align-items:flex-start}
+  .claim-steps .n{width:26px;height:26px;border-radius:50%;background:var(--gold);color:#241b08;display:inline-grid;place-items:center;font-weight:700;flex:0 0 26px;font-family:"Barlow Condensed",sans-serif}
+  .btn-claim{width:100%;padding:16px 20px;font-size:1.15rem}
+  @media(min-width:640px){.btn-claim{width:auto;min-width:340px}}
+
   /* ---------- instalar / rodapé ---------- */
   .install{
     margin-top:40px;background:linear-gradient(180deg,var(--card2),var(--card));
@@ -340,10 +373,30 @@
       </div>
       <div class="hero-ctas">
         <button class="btn btn-gold" id="btnHeroBook" type="button">Agendar horário</button>
-        <a class="btn btn-ghost" href="#servicos">Ver serviços e preços</a>
+        <button class="btn btn-ghost" id="btnHeroOwner" type="button">Sou o dono da barbearia</button>
       </div>
     </div>
   </div>
+</div>
+
+<div class="wrap">
+  <nav class="main-nav" id="mainNav" aria-label="Menu principal">
+    <button type="button" data-main="clientes" class="active" aria-pressed="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9 20 19M8.1 16.1 20 5"/></svg>
+      <span class="mn-label">Clientes</span>
+      <span class="mn-sub">Marcar horário: serviço, dia e hora</span>
+    </button>
+    <button type="button" data-main="agendamentos" aria-pressed="false">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3M8 18h5"/></svg>
+      <span class="mn-label">Agendamentos</span>
+      <span class="mn-sub">Ver os horários marcados</span>
+    </button>
+    <button type="button" data-main="dono" aria-pressed="false">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M17 6l2.5 2.5M14 9l2 2"/></svg>
+      <span class="mn-label">Dono</span>
+      <span class="mn-sub">Editar a barbearia: nome, dias e horários</span>
+    </button>
+  </nav>
 </div>
 
 <main class="wrap">
@@ -371,12 +424,52 @@
     </div>
   </section>
 
+  <!-- ===================== AGENDAMENTOS (deslogado) ===================== -->
+  <section id="agendGate" class="hidden" style="padding-top:0">
+    <div class="gate-box">
+      <h2>Agendamentos</h2>
+      <p>Entre com sua conta para ver os horários marcados. Cliente vê os próprios agendamentos; o dono da barbearia vê todos os clientes marcados, por dia e hora.</p>
+      <div class="gate-ctas">
+        <button class="btn btn-gold" type="button" id="btnAgendLogin">Entrar</button>
+        <button class="btn" type="button" id="btnAgendSignup">Criar conta</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DONO (deslogado) ===================== -->
+  <section id="donoGate" class="hidden" style="padding-top:0">
+    <div class="gate-box">
+      <h2>Área do dono da barbearia</h2>
+      <p>É aqui que o dono edita tudo: <strong style="color:var(--text)">nome da barbearia, dias de funcionamento, hora que abre e hora que fecha</strong>. Primeiro entre ou crie sua conta aqui embaixo — depois toque em <strong style="color:var(--text)">“Sou o dono desta barbearia”</strong> para liberar a edição.</p>
+      <div class="gate-ctas">
+        <button class="btn btn-gold" type="button" id="btnDonoLogin">Entrar</button>
+        <button class="btn" type="button" id="btnDonoSignup">Criar conta do dono</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DONO (logado, ainda não é dono) ===================== -->
+  <section id="donoClaim" class="hidden" style="padding-top:0">
+    <div class="gate-box">
+      <h2>Você é o dono desta barbearia?</h2>
+      <p>Toque no botão abaixo para liberar a edição na sua conta. Depois é só preencher tudinho: nome da barbearia, dias que abre, hora que abre e hora que fecha.</p>
+      <ul class="claim-steps">
+        <li><span class="n">1</span><span>Toque em <strong>“Sou o dono desta barbearia”</strong></span></li>
+        <li><span class="n">2</span><span>Preencha o nome, os dias e os horários da sua barbearia</span></li>
+        <li><span class="n">3</span><span>Toque em <strong>Salvar</strong> — os clientes já veem do seu jeito</span></li>
+      </ul>
+      <div class="form-msg" id="claimMsg" role="alert"></div>
+      <button class="btn btn-gold btn-claim" type="button" id="btnClaimOwner">Sou o dono desta barbearia</button>
+      <p style="font-size:.92rem;margin-bottom:0">Só a primeira conta vira dona da barbearia. Se outra conta já for a dona, este botão não libera a edição.</p>
+    </div>
+  </section>
+
   <!-- ===================== LOGIN / CADASTRO ===================== -->
   <section id="authSection">
     <div class="panel auth-grid">
       <div class="auth-side">
-        <h2>Entre para agendar</h2>
-        <p>Com sua conta você reserva horário em segundos e acompanha seus agendamentos.</p>
+        <h2 id="authTitle">Entre para agendar</h2>
+        <p id="authSub">Com sua conta você reserva horário em segundos e acompanha seus agendamentos.</p>
         <ul>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Horários livres e ocupados em tempo real</li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Cancele quando precisar, direto pelo app</li>
@@ -457,12 +550,6 @@
       <p id="appSub">Escolha o serviço, o dia e um horário livre.</p>
     </div>
 
-    <div class="tabs" role="tablist" aria-label="Área do cliente" id="appTabs">
-      <button type="button" data-view="book" class="active">Agendar</button>
-      <button type="button" data-view="mine">Meus agendamentos</button>
-      <button type="button" data-view="barber" id="tabBarber" class="hidden">Agenda do barbeiro</button>
-    </div>
-
     <!-- Agendar -->
     <div id="viewBook">
       <div class="book-step">
@@ -507,8 +594,8 @@
 
     <!-- Painel do barbeiro -->
     <div id="viewBarber" class="hidden">
-      <div class="settings-box">
-        <h3>Configurações da barbearia</h3>
+      <div class="settings-box" id="settingsBox">
+        <h3>Editar minha barbearia</h3>
         <p class="settings-sub">Coloque o nome da sua barbearia e os horários em que você fica disponível: a hora que abre, a hora que fecha e os dias de funcionamento. O que você salvar aqui aparece na hora para os clientes agendarem.</p>
         <div class="form-msg" id="cfgMsg" role="alert"></div>
         <div class="field">
@@ -550,7 +637,7 @@
         <button class="btn btn-gold btn-block" type="button" id="btnSaveSettings">Salvar configurações</button>
       </div>
 
-      <h3 class="barber-agenda-title">Agenda do dia</h3>
+      <h3 class="barber-agenda-title" id="barberAgendaTitle">Clientes marcados</h3>
       <div class="barber-bar">
         <div class="field">
           <label for="barberDate">Dia da agenda</label>
@@ -627,6 +714,10 @@
   var selTime = null;           /* "HH:00" */
   var occupied = {};            /* horário -> true */
   var recoveryMode = false;
+  var mainTab = "clientes";     /* clientes | agendamentos | dono */
+  function isOwner(){
+    return !!(profile && (profile.role === "barbeiro" || profile.role === "dono" || profile.role === "owner"));
+  }
 
   /* ===== Utilidades ===== */
   function $(id){ return document.getElementById(id); }
@@ -782,11 +873,11 @@
         renderServices();
         updateSummary();
         if (!user){
+          if (mainTab !== "clientes") showMain("clientes");
           toast(selService.name + " escolhido. Entre ou crie sua conta para agendar.");
           document.getElementById("authSection").scrollIntoView({ behavior:"smooth", block:"start" });
         } else if (btn.closest("#serviceGrid")) {
-          showView("book");
-          document.getElementById("appSection").scrollIntoView({ behavior:"smooth", block:"start" });
+          showMain("clientes", true);
         }
       });
     });
@@ -946,7 +1037,7 @@
             updateSummary();
             return;
           }
-          toast("Agendamento confirmado: " + selService.name + ", " + prettyDate(selDate) + " às " + selTime + ". Te esperamos!");
+          toast("Agendamento confirmado: " + selService.name + ", " + prettyDate(selDate) + " às " + selTime + ". Veja na aba Agendamentos.");
           selTime = null;
           loadTimes();
           updateSummary();
@@ -1017,7 +1108,7 @@
 
   /* ===== Painel do barbeiro ===== */
   function loadBarber(){
-    if (!sb || !user || !profile || profile.role !== "barbeiro") return;
+    if (!sb || !user || !isOwner()) return;
     var date = $("barberDate").value || isoDate(new Date());
     $("barberDate").value = date;
     $("barberArea").innerHTML = '<p class="loading-note"><span class="spin light"></span> Carregando a agenda…</p>';
@@ -1187,6 +1278,7 @@
 
   $("btnSaveSettings").addEventListener("click", function(){
     if (!sb || !user) return;
+    if (!isOwner()){ cfgMsg("Esta conta ainda não é a dona da barbearia. Toque em “Sou o dono desta barbearia” para liberar a edição."); return; }
     var cfg = readCfgForm(), err = cfgError(cfg);
     if (err){ cfgMsg(err); toast(err, true); return; }
     var btn = this;
@@ -1209,20 +1301,118 @@
       .catch(function(e){ setBusy(btn, false); cfgMsg(translateError(e)); });
   });
 
-  /* ===== Navegação de telas ===== */
-  function showView(view){
-    ["book","mine","barber"].forEach(function(v){
-      $("view" + v.charAt(0).toUpperCase() + v.slice(1)).classList.toggle("hidden", v !== view);
+  /* ===== Navegação principal: Clientes / Agendamentos / Dono ===== */
+  function showMain(tab, scroll){
+    mainTab = tab;
+    var logged = !!user, owner = isOwner();
+    Array.prototype.forEach.call($("mainNav").querySelectorAll("[data-main]"), function(b){
+      var on = b.getAttribute("data-main") === tab;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    Array.prototype.forEach.call($("appTabs").querySelectorAll("[data-view]"), function(b){
-      b.classList.toggle("active", b.getAttribute("data-view") === view);
-    });
-    if (view === "mine") loadMine();
-    if (view === "barber"){ fillSettingsForm(); loadBarber(); }
-    if (view === "book") loadTimes();
+    /* Clientes: serviços + marcar horário. Outras abas escondem a vitrine. */
+    $("servicos").classList.toggle("hidden", tab !== "clientes");
+    $("comoFunciona").classList.toggle("hidden", logged || tab !== "clientes");
+    /* Login/cadastro aparece em qualquer aba enquanto estiver deslogado,
+       para a pessoa entrar sem sair da aba que ela escolheu (ex.: Dono). */
+    $("authSection").classList.toggle("hidden", logged && !recoveryMode);
+    if (tab === "dono"){
+      $("authTitle").textContent = "Entre para editar sua barbearia";
+      $("authSub").textContent = "Dono: entre ou crie sua conta e depois toque em “Sou o dono desta barbearia” para preencher nome, dias e horários.";
+    } else if (tab === "agendamentos"){
+      $("authTitle").textContent = "Entre para ver os agendamentos";
+      $("authSub").textContent = "Com sua conta você vê os horários marcados e pode cancelar quando precisar.";
+    } else {
+      $("authTitle").textContent = "Entre para agendar";
+      $("authSub").textContent = "Com sua conta você reserva horário em segundos e acompanha seus agendamentos.";
+    }
+    $("agendGate").classList.toggle("hidden", !(tab === "agendamentos" && !logged));
+    $("donoGate").classList.toggle("hidden", !(tab === "dono" && !logged));
+    $("donoClaim").classList.toggle("hidden", !(tab === "dono" && logged && !owner));
+    var showApp = logged && (tab === "clientes" || tab === "agendamentos" || (tab === "dono" && owner));
+    $("appSection").classList.toggle("hidden", !showApp);
+    $("viewBook").classList.toggle("hidden", tab !== "clientes");
+    $("viewMine").classList.toggle("hidden", !(tab === "agendamentos" && !owner));
+    var showAgenda = owner && (tab === "agendamentos" || tab === "dono");
+    $("viewBarber").classList.toggle("hidden", !showAgenda);
+    /* Em Agendamentos o dono vê só os clientes marcados;
+       na aba Dono vê a edição da barbearia e, embaixo, os clientes. */
+    $("settingsBox").classList.toggle("hidden", tab !== "dono");
+    $("barberAgendaTitle").textContent = tab === "dono" ? "Clientes marcados" : "Clientes marcados por dia e hora";
+    if (logged){
+      var name = (profile && profile.name) || (user.user_metadata && user.user_metadata.name) || user.email || "";
+      if (tab === "dono"){
+        $("appGreeting").innerHTML = "Área do dono" + (owner ? '<span class="role-badge">Dono</span>' : "");
+        $("appSub").textContent = "Preencha o nome da barbearia, os dias, a hora que abre e a hora que fecha. Depois toque em Salvar.";
+      } else if (tab === "agendamentos"){
+        $("appGreeting").textContent = "Agendamentos";
+        $("appSub").textContent = owner
+          ? "Todos os clientes marcados, por dia e hora. Toque em Concluir quando atender."
+          : "Seus horários marcados. Precisou mudar? Cancele por aqui.";
+      } else {
+        $("appGreeting").innerHTML = "Olá, " + esc(firstName(name) || "cliente") + "!" +
+          (owner ? '<span class="role-badge">Dono</span>' : "");
+        $("appSub").textContent = "Escolha o serviço, o dia e um horário livre para marcar.";
+      }
+    }
+    if (logged && tab === "clientes") loadTimes();
+    if (logged && tab === "agendamentos"){ if (owner) loadBarber(); else loadMine(); }
+    if (logged && tab === "dono" && owner){ fillSettingsForm(); loadBarber(); }
+    if (scroll) $("mainNav").scrollIntoView({ behavior:"smooth", block:"start" });
   }
-  Array.prototype.forEach.call($("appTabs").querySelectorAll("[data-view]"), function(b){
-    b.addEventListener("click", function(){ showView(b.getAttribute("data-view")); });
+  /* Compatibilidade com chamadas antigas internas. */
+  function showView(view){
+    showMain(view === "mine" ? "agendamentos" : (view === "barber" ? "dono" : "clientes"));
+  }
+  Array.prototype.forEach.call($("mainNav").querySelectorAll("[data-main]"), function(b){
+    b.addEventListener("click", function(){ showMain(b.getAttribute("data-main"), true); });
+  });
+  function gateAuth(which){
+    showAuthForm(which);
+    document.getElementById("authSection").scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+  $("btnDonoLogin").addEventListener("click", function(){ gateAuth("login"); });
+  $("btnDonoSignup").addEventListener("click", function(){ gateAuth("signup"); });
+  $("btnAgendLogin").addEventListener("click", function(){ gateAuth("login"); });
+  $("btnAgendSignup").addEventListener("click", function(){ gateAuth("signup"); });
+  $("btnHeroOwner").addEventListener("click", function(){ showMain("dono", true); });
+
+  /* ===== Sou o dono desta barbearia (claim_owner) ===== */
+  function claimMsg(msg, ok){
+    var m = $("claimMsg");
+    if (!msg){ m.className = "form-msg"; m.textContent = ""; return; }
+    m.className = "form-msg " + (ok ? "ok" : "err");
+    m.textContent = msg;
+  }
+  $("btnClaimOwner").addEventListener("click", function(){
+    if (!sb || !user) return;
+    var btn = this;
+    confirmModal(
+      "Você é o dono desta barbearia?",
+      "Sua conta vai virar a conta do dono e você vai poder editar o nome, os dias e os horários da barbearia. Só a primeira conta consegue isso.",
+      "Sim, sou o dono",
+      function(){
+        setBusy(btn, true, "Liberando edição…"); claimMsg("");
+        sb.rpc("claim_owner").then(function(res){
+          setBusy(btn, false);
+          if (res.error){
+            claimMsg("Não foi possível liberar a edição agora. Confira sua internet e tente de novo em instantes.");
+            toast("Não foi possível liberar a edição agora. Tente de novo.", true);
+            return;
+          }
+          if (res.data === true){
+            toast("Pronto! Agora você é o dono. Preencha sua barbearia aqui embaixo.");
+            fetchProfile(function(){ showMain("dono", true); });
+          } else {
+            claimMsg("Esta barbearia já tem um dono cadastrado, então esta conta não pode editar. Se você é o dono, entre com a conta que foi cadastrada como dona. Se ainda não criou a conta do dono, saia desta conta e crie/entrar com o e-mail certo.");
+            toast("Esta barbearia já tem um dono cadastrado.", true);
+          }
+        }).catch(function(){
+          setBusy(btn, false);
+          claimMsg("Não foi possível liberar a edição agora. Confira sua internet e tente de novo em instantes.");
+        });
+      }
+    );
   });
 
   function showAuthForm(which){
@@ -1244,11 +1434,18 @@
 
   function goToAuth(){
     if (user){
-      showView("book");
-      document.getElementById("appSection").scrollIntoView({ behavior:"smooth", block:"start" });
+      showMain("clientes", true);
     } else {
+      /* Mantém a aba escolhida (ex.: Dono) e leva ao login logo abaixo. */
       document.getElementById("authSection").scrollIntoView({ behavior:"smooth", block:"start" });
     }
+  }
+  function scrollAfterLogin(){
+    setTimeout(function(){
+      var target = !$("donoClaim").classList.contains("hidden") ? $("donoClaim")
+        : (!$("appSection").classList.contains("hidden") ? $("mainNav") : $("mainNav"));
+      target.scrollIntoView({ behavior:"smooth", block:"start" });
+    }, 400);
   }
   $("btnGoAuth").addEventListener("click", goToAuth);
   $("btnHeroBook").addEventListener("click", goToAuth);
@@ -1256,39 +1453,28 @@
   /* ===== Sessão / perfil ===== */
   function applySession(){
     var logged = !!user;
-    $("authSection").classList.toggle("hidden", logged && !recoveryMode);
-    $("comoFunciona").classList.toggle("hidden", logged);
-    $("appSection").classList.toggle("hidden", !logged);
     $("userChip").classList.toggle("hidden", !logged);
     $("btnGoAuth").classList.toggle("hidden", logged);
-    $("btnHeroBook").textContent = logged ? "Agendar horário" : "Agendar horário";
     if (logged){
       var name = (profile && profile.name) || (user.user_metadata && user.user_metadata.name) || user.email || "";
       $("userNameTop").textContent = firstName(name);
-      var isBarber = profile && profile.role === "barbeiro";
-      $("appGreeting").innerHTML = "Olá, " + esc(firstName(name) || "cliente") + "!" +
-        (isBarber ? '<span class="role-badge">Barbeiro</span>' : "");
-      $("appSub").textContent = isBarber
-        ? "Na aba “Agenda do barbeiro” você vê os clientes do dia e configura o nome e os horários da sua barbearia."
-        : "Escolha o serviço, o dia e um horário livre.";
-      $("tabBarber").classList.toggle("hidden", !isBarber);
       if (!$("barberDate").value) $("barberDate").value = isoDate(new Date());
       renderDays();
-      loadTimes();
       updateSummary();
-      loadMine();
-      if (isBarber) loadBarber();
     }
+    /* A aba atual manda no que aparece (Clientes / Agendamentos / Dono). */
+    showMain(mainTab);
   }
 
-  function fetchProfile(){
-    if (!sb || !user){ profile = null; applySession(); return; }
+  function fetchProfile(cb){
+    if (!sb || !user){ profile = null; applySession(); if (cb) cb(); return; }
     sb.from("profiles").select("*").eq("id", user.id).maybeSingle()
       .then(function(res){
         profile = (!res.error && res.data) ? res.data : null;
         applySession();
+        if (cb) cb();
       })
-      .catch(function(){ profile = null; applySession(); });
+      .catch(function(){ profile = null; applySession(); if (cb) cb(); });
   }
 
   function initAuth(){
@@ -1327,9 +1513,9 @@
       setBusy(btn, false);
       if (res.error){ authMsg(translateError(res.error)); return; }
       user = res.data.user;
-      toast("Bem-vindo de volta! Escolha seu horário.");
+      toast(mainTab === "dono" ? "Bem-vindo! Agora toque em “Sou o dono desta barbearia”." : "Bem-vindo de volta!");
       fetchProfile();
-      setTimeout(function(){ document.getElementById("appSection").scrollIntoView({ behavior:"smooth", block:"start" }); }, 350);
+      scrollAfterLogin();
     }).catch(function(err){ setBusy(btn, false); authMsg(translateError(err)); });
   });
 
@@ -1353,9 +1539,11 @@
       if (res.error){ authMsg(translateError(res.error)); return; }
       if (res.data && res.data.session){
         user = res.data.user;
-        toast("Conta criada, " + firstName(name) + "! Agora escolha seu horário.");
+        toast(mainTab === "dono"
+          ? "Conta criada, " + firstName(name) + "! Agora toque em “Sou o dono desta barbearia”."
+          : "Conta criada, " + firstName(name) + "! Agora escolha seu horário.");
         fetchProfile();
-        setTimeout(function(){ document.getElementById("appSection").scrollIntoView({ behavior:"smooth", block:"start" }); }, 350);
+        scrollAfterLogin();
       } else {
         showAuthForm("login");
         $("loginEmail").value = email;
@@ -1389,7 +1577,7 @@
       recoveryMode = false;
       toast("Senha nova salva! Você já está dentro.");
       applySession();
-      document.getElementById("appSection").scrollIntoView({ behavior:"smooth", block:"start" });
+      scrollAfterLogin();
     }).catch(function(err){ setBusy(btn, false); authMsg(translateError(err)); });
   });
 
@@ -1397,7 +1585,7 @@
     if (!sb) return;
     confirmModal("Sair da conta?", "Você pode entrar de novo quando quiser agendar.", "Sair", function(){
       sb.auth.signOut().then(function(){
-        user = null; profile = null; selTime = null;
+        user = null; profile = null; selTime = null; mainTab = "clientes";
         applySession();
         toast("Você saiu. Até logo!");
         window.scrollTo({ top:0, behavior:"smooth" });
