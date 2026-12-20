@@ -309,6 +309,32 @@
   .btn-claim{width:100%;padding:16px 20px;font-size:1.15rem}
   @media(min-width:640px){.btn-claim{width:auto;min-width:340px}}
 
+  /* ---------- planos do aplicativo (aba Dono) ---------- */
+  .plans-box{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--gold);border-radius:20px;padding:26px 20px;margin-top:28px}
+  @media(min-width:760px){.plans-box{padding:32px}}
+  .plans-box h2{margin:0;font-size:2.1rem;text-transform:uppercase;line-height:1.05}
+  .plans-box .plans-sub{color:var(--muted);max-width:40rem;margin:8px 0 22px}
+  .plans{display:grid;gap:14px}
+  @media(min-width:760px){.plans{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+  .plan{
+    position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:18px;
+    padding:24px 20px 20px;display:flex;flex-direction:column;gap:4px;
+  }
+  .plan.featured{border-color:var(--gold);background:var(--card2);box-shadow:0 0 0 1px var(--gold) inset}
+  .plan .plan-badge{
+    position:absolute;top:-13px;left:20px;background:var(--gold);color:#241b08;
+    font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+    border-radius:999px;padding:4px 12px;
+  }
+  .plan .plan-name{font-family:"Barlow Condensed",sans-serif;font-size:1.5rem;font-weight:700;text-transform:uppercase;line-height:1.1}
+  .plan .plan-period{color:var(--muted);font-size:.95rem}
+  .plan .plan-price{font-family:"Barlow Condensed",sans-serif;font-size:3rem;font-weight:700;color:var(--gold-2);line-height:1.05;margin-top:10px}
+  .plan .plan-price small{font-size:1.05rem;color:var(--muted);font-family:"Barlow",sans-serif;font-weight:500}
+  .plan .plan-equiv{color:#e6dbc4;font-weight:600;margin:2px 0 18px;flex:1}
+  .plan .plan-equiv span{display:block;color:var(--faint);font-weight:500;font-size:.9rem;margin-top:2px}
+  .plan .btn{width:100%;padding:14px 18px;font-size:1.05rem}
+  .plans-note{color:var(--faint);font-size:.9rem;margin:16px 0 0}
+
   /* ---------- instalar / rodapé ---------- */
   .install{
     margin-top:40px;background:linear-gradient(180deg,var(--card2),var(--card));
@@ -475,6 +501,40 @@
       <div class="form-msg" id="claimMsg" role="alert"></div>
       <button class="btn btn-gold btn-claim" type="button" id="btnClaimOwner">Sou o dono desta barbearia</button>
       <p style="font-size:.92rem;margin-bottom:0">Só a primeira conta vira dona da barbearia. Se outra conta já for a dona, este botão não libera a edição.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PLANOS DO APLICATIVO (aba Dono) ===================== -->
+  <section id="planosDono" class="hidden" style="padding-top:0" aria-labelledby="planosTitle">
+    <div class="plans-box">
+      <h2 id="planosTitle">Planos do aplicativo</h2>
+      <p class="plans-sub">Dono da barbearia: escolha o plano do seu aplicativo de agendamento e toque no botão para pagar. Quanto maior o período, menor o valor por mês.</p>
+      <div class="plans">
+        <div class="plan">
+          <span class="plan-name">Mensal</span>
+          <span class="plan-period">1 mês de aplicativo</span>
+          <span class="plan-price">R$ 39,90<small>/mês</small></span>
+          <p class="plan-equiv">Para começar agora<span>Sem compromisso de período longo.</span></p>
+          <a class="btn" href="https://pay.paggpay.com/p/WFH67HYG" target="_blank" rel="noopener noreferrer">Assinar o mensal</a>
+        </div>
+        <div class="plan featured">
+          <span class="plan-badge">Mais escolhido</span>
+          <span class="plan-name">Trimestral</span>
+          <span class="plan-period">3 meses de aplicativo</span>
+          <span class="plan-price">R$ 69,90<small> / 3 meses</small></span>
+          <p class="plan-equiv">Equivale a R$ 23,30/mês<span>Economia de R$ 49,80 em relação a 3 meses do plano mensal.</span></p>
+          <a class="btn btn-gold" href="https://pay.paggpay.com/p/74FHBQJ9" target="_blank" rel="noopener noreferrer">Assinar o trimestral</a>
+        </div>
+        <div class="plan">
+          <span class="plan-badge">Melhor custo</span>
+          <span class="plan-name">Anual</span>
+          <span class="plan-period">12 meses de aplicativo</span>
+          <span class="plan-price">R$ 190,90<small> / 12 meses</small></span>
+          <p class="plan-equiv">Equivale a R$ 15,91/mês<span>Um ano inteiro de agenda online pelo menor valor mensal.</span></p>
+          <a class="btn" href="https://pay.paggpay.com/p/CAHSDHUF" target="_blank" rel="noopener noreferrer">Assinar o anual</a>
+        </div>
+      </div>
+      <p class="plans-note">O botão abre a página de pagamento do plano escolhido em uma nova aba. Depois de pagar, guarde o comprovante.</p>
     </div>
   </section>
 
@@ -1496,6 +1556,8 @@
     $("agendGate").classList.toggle("hidden", !(tab === "agendamentos" && !logged));
     $("donoGate").classList.toggle("hidden", !(tab === "dono" && !logged));
     $("donoClaim").classList.toggle("hidden", !(tab === "dono" && logged && !owner));
+    /* Planos e valores bem visíveis para o dono, logado ou não. */
+    $("planosDono").classList.toggle("hidden", tab !== "dono");
     var showApp = logged && (tab === "clientes" || tab === "agendamentos" || (tab === "dono" && owner));
     $("appSection").classList.toggle("hidden", !showApp);
     $("viewBook").classList.toggle("hidden", tab !== "clientes");
