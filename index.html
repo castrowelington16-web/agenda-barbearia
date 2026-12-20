@@ -287,6 +287,70 @@
   .svc-edit-hint{color:var(--faint);font-size:.88rem;margin:10px 0 0}
   .barber-agenda-title{font-size:1.7rem;text-transform:uppercase;margin:0 0 14px}
 
+  /* Na aba Dono do dono logado, a agenda de clientes marcados vem logo
+     no topo; teste e planos continuam na aba, logo depois. */
+  main.wrap{display:flex;flex-direction:column}
+  main.wrap>*{min-width:0}
+  body.owner-dono #appSection{order:1}
+  body.owner-dono #trialSection{order:2}
+  body.owner-dono #planosDono{order:3}
+  body.owner-dono #installBox{order:4}
+  .owner-agenda{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--gold);border-radius:20px;
+    padding:22px 18px;margin-bottom:28px;
+  }
+  @media(min-width:760px){.owner-agenda{padding:28px}}
+  .owner-agenda-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start;justify-content:space-between}
+  .owner-agenda .barber-agenda-title{font-size:2.15rem;line-height:1.02;margin:0;color:var(--gold-2)}
+  .owner-agenda-sub{color:var(--muted);margin:8px 0 0;max-width:38rem}
+  .owner-agenda-sub strong{color:var(--text)}
+  .agenda-chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px}
+  .agenda-chip{padding:10px 18px}
+  .agenda-chip.active{background:linear-gradient(180deg,var(--gold-2),var(--gold));border-color:var(--gold-dark);color:#241b08}
+  .owner-agenda .barber-bar{margin-bottom:16px}
+  .owner-agenda .barber-bar .field{flex:1 1 220px;max-width:320px}
+  .agenda-filter-note{
+    background:var(--bg2);border:1px dashed var(--gold-dark);border-radius:12px;
+    padding:10px 14px;color:#e6dbc4;margin-bottom:16px;
+  }
+  .agenda-filter-note .link-btn{padding:2px 4px;min-height:32px}
+  .agenda-day{margin-top:22px}
+  .agenda-day:first-of-type{margin-top:4px}
+  .agenda-day-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:12px}
+  .agenda-day-head h4{
+    margin:0;font-family:"Barlow Condensed",sans-serif;font-size:1.65rem;font-weight:700;
+    text-transform:uppercase;line-height:1.05;color:var(--gold-2);
+  }
+  .agenda-day-date{color:var(--muted);text-transform:capitalize}
+  .agenda-day-count{
+    margin-left:auto;color:var(--muted);font-size:.88rem;font-weight:600;
+    border:1px solid var(--line);border-radius:999px;padding:2px 11px;white-space:nowrap;
+  }
+  .owner-agenda .appt{background:var(--bg2)}
+  .owner-agenda .appt .when .time-big{font-size:2.55rem}
+  .owner-agenda .appt .who{font-size:1.22rem;line-height:1.25;overflow-wrap:anywhere}
+  .owner-agenda .appt-price{color:var(--gold-2)}
+  .owner-agenda .phone-line a{overflow-wrap:anywhere}
+  .late-note{color:#f0c4bb;font-weight:600;font-size:.92rem;margin-top:4px}
+  @media(max-width:699px){
+    .owner-agenda .appt .actions .btn{flex:1 1 130px;padding:12px 14px}
+  }
+  .agenda-empty{
+    background:var(--bg2);border:1px dashed var(--line);border-radius:14px;
+    padding:26px 18px;text-align:center;color:var(--muted);
+  }
+  .agenda-empty strong{
+    display:block;font-family:"Barlow Condensed",sans-serif;font-size:1.7rem;
+    text-transform:uppercase;color:var(--text);margin-bottom:6px;
+  }
+  .agenda-empty .btn{margin-top:14px}
+  .agenda-error{
+    background:var(--danger-bg);border:1px solid #a85a4d;border-radius:14px;
+    padding:18px;color:#f6ddd6;display:grid;gap:8px;justify-items:start;
+  }
+  .agenda-error strong{font-size:1.08rem}
+
   /* ---------- menu principal: Clientes / Agendamentos / Dono ---------- */
   .main-nav{scroll-margin-top:78px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:22px 0 4px}
   .main-nav button{
@@ -762,6 +826,29 @@
 
     <!-- Painel do barbeiro -->
     <div id="viewBarber" class="hidden">
+      <div class="owner-agenda" id="ownerAgenda">
+        <div class="owner-agenda-head">
+          <div>
+            <h3 class="barber-agenda-title" id="barberAgendaTitle">Clientes marcados</h3>
+            <p class="owner-agenda-sub">Quem marcou horário na sua barbearia: <strong>nome do cliente, dia, hora, serviço e valor</strong>. Por padrão aparece de <strong>hoje em diante</strong>, para nenhum cliente dos próximos dias ficar escondido.</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" id="btnBarberRefresh">Atualizar</button>
+        </div>
+        <div class="agenda-chips" role="group" aria-label="Filtrar clientes marcados por dia">
+          <button class="btn agenda-chip active" type="button" id="btnBarberUpcoming" data-barber-filter="upcoming" aria-pressed="true">Hoje em diante</button>
+          <button class="btn agenda-chip" type="button" id="btnBarberToday" data-barber-filter="today" aria-pressed="false">Só hoje</button>
+          <button class="btn agenda-chip" type="button" id="btnBarberTomorrow" data-barber-filter="tomorrow" aria-pressed="false">Amanhã</button>
+        </div>
+        <div class="barber-bar">
+          <div class="field">
+            <label for="barberDate">Ou escolha um dia específico</label>
+            <input id="barberDate" type="date" />
+          </div>
+        </div>
+        <div class="day-total" id="barberStats"></div>
+        <div id="barberArea" aria-live="polite"><p class="loading-note">Carregando os clientes marcados…</p></div>
+      </div>
+
       <div class="settings-box" id="settingsBox">
         <h3>Editar minha barbearia</h3>
         <p class="trial-lock-note hidden" id="trialLockNote" role="alert"></p>
@@ -818,17 +905,6 @@
         </div>
       </div>
 
-      <h3 class="barber-agenda-title" id="barberAgendaTitle">Clientes marcados</h3>
-      <div class="barber-bar">
-        <div class="field">
-          <label for="barberDate">Dia da agenda</label>
-          <input id="barberDate" type="date" />
-        </div>
-        <button class="btn" type="button" id="btnBarberToday">Hoje</button>
-        <button class="btn btn-ghost" type="button" id="btnBarberRefresh">Atualizar</button>
-      </div>
-      <div class="day-total" id="barberStats"></div>
-      <div id="barberArea"><p class="loading-note">Carregando a agenda…</p></div>
     </div>
   </section>
 
@@ -1493,68 +1569,217 @@
       .catch(function(e){ $("mineArea").innerHTML = '<div class="empty-note">' + esc(translateError(e)) + '</div>'; });
   }
 
-  /* ===== Painel do barbeiro ===== */
+  /* ===== Painel do barbeiro: clientes marcados =====
+     Por padrão mostra de hoje em diante — todos os agendamentos com
+     status "marcado" e os já "concluido" de hoje — ordenados por dia
+     e hora e agrupados por dia, para nenhum cliente dos próximos dias
+     ficar escondido atrás do seletor de um dia só. O dono pode filtrar
+     por um dia (hoje, amanhã ou uma data), e aí a tela avisa quantos
+     clientes marcados existem nos outros dias. */
+  var barberView = { mode:"upcoming", date:"" }; /* upcoming | day */
+  function barberDayLabel(iso){
+    var todayIso = isoDate(new Date());
+    var tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+    if (iso === todayIso) return "Hoje";
+    if (iso === isoDate(tomorrow)) return "Amanhã";
+    return cap(prettyDate(iso));
+  }
+  function syncBarberFilterUI(){
+    var todayIso = isoDate(new Date());
+    var tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+    var tomorrowIso = isoDate(tomorrow);
+    var active = barberView.mode === "upcoming" ? "upcoming"
+      : (barberView.date === todayIso ? "today"
+      : (barberView.date === tomorrowIso ? "tomorrow" : ""));
+    Array.prototype.forEach.call(document.querySelectorAll("[data-barber-filter]"), function(btn){
+      var on = btn.getAttribute("data-barber-filter") === active;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    $("barberDate").value = (barberView.mode === "day" && barberView.date) ? barberView.date : todayIso;
+  }
+  function barberErrorHtml(err){
+    return '<div class="agenda-error" role="alert">' +
+      '<strong>Não foi possível carregar os clientes marcados agora.</strong>' +
+      '<span>' + esc(translateError(err)) + ' Confira sua internet e toque em “Tentar de novo”.</span>' +
+      '<button class="btn btn-gold btn-sm" type="button" id="btnBarberRetry">Tentar de novo</button></div>';
+  }
+  function wireBarberRetry(){
+    var b = $("btnBarberRetry");
+    if (b) b.addEventListener("click", loadBarber);
+  }
+  function barberCard(r){
+    var t = normTime(r.time);
+    var d = parseISO(r.date);
+    var digits = String(r.client_phone || "").replace(/\D/g, "");
+    var phone = digits
+      ? 'WhatsApp: <a href="https://wa.me/' + (digits.length <= 11 ? "55" + digits : digits) + '" target="_blank" rel="noopener">' + esc(r.client_phone) + '</a>'
+      : "WhatsApp não informado";
+    var late = r.status === "marcado" && isPastSlot(r.date, t);
+    return '<div class="appt">' +
+      '<div class="when"><div class="time-big">' + esc(t) + '</div>' +
+      '<div class="date-sm">' + esc(DOW_SHORT[d.getDay()] + ", " + d.getDate() + " " + MON[d.getMonth()]) +
+      ' · ' + esc(timeLabel(t)) + '</div></div>' +
+      '<div><div class="who">' + esc(r.client_name || "Cliente") + '</div>' +
+      '<div class="what">' + esc(r.service || "Serviço") + ' · <strong class="appt-price">' + money(r.price) + '</strong></div>' +
+      '<div class="what phone-line">' + phone + '</div>' +
+      (late ? '<div class="late-note">Esse horário já passou — conclua se atendeu, ou cancele.</div>' : '') +
+      '</div>' +
+      '<div class="actions">' + statusBadge(r.status) +
+        (r.status === "marcado"
+          ? '<button class="btn btn-gold btn-sm" type="button" data-done="' + esc(r.id) + '">Concluir</button>' +
+            '<button class="btn btn-danger btn-sm" type="button" data-cancel-barber="' + esc(r.id) + '">Cancelar</button>'
+          : '') +
+      '</div></div>';
+  }
+  function wireBarberActions(){
+    function barberUpdate(id, status, btn, okMsg){
+      setBusy(btn, true, "Salvando…");
+      sb.from("appointments").update({ status: status }).eq("id", id)
+        .then(function(res){
+          if (res.error){ setBusy(btn, false); toast(translateError(res.error), true); return; }
+          toast(okMsg);
+          loadBarber(); loadTimes();
+        }).catch(function(e){ setBusy(btn, false); toast(translateError(e), true); });
+    }
+    Array.prototype.forEach.call($("barberArea").querySelectorAll("[data-done]"), function(btn){
+      btn.addEventListener("click", function(){ barberUpdate(btn.getAttribute("data-done"), "concluido", btn, "Atendimento concluído. Bom trabalho!"); });
+    });
+    Array.prototype.forEach.call($("barberArea").querySelectorAll("[data-cancel-barber]"), function(btn){
+      btn.addEventListener("click", function(){
+        var id = btn.getAttribute("data-cancel-barber");
+        confirmModal("Cancelar este cliente?", "O horário volta a ficar livre na agenda.", "Sim, cancelar", function(){
+          barberUpdate(id, "cancelado", btn, "Agendamento cancelado e horário liberado.");
+        });
+      });
+    });
+    Array.prototype.forEach.call($("barberArea").querySelectorAll("[data-barber-all]"), function(btn){
+      btn.addEventListener("click", function(){
+        barberView = { mode:"upcoming", date:"" };
+        loadBarber();
+      });
+    });
+  }
   function loadBarber(){
-    if (!sb || !user || !isOwner()) return;
-    var date = $("barberDate").value || isoDate(new Date());
-    $("barberDate").value = date;
-    $("barberArea").innerHTML = '<p class="loading-note"><span class="spin light"></span> Carregando a agenda…</p>';
-    sb.from("appointments").select("*").eq("date", date)
+    if (!user || !isOwner()) return;
+    syncBarberFilterUI();
+    if (!sb){
+      $("barberStats").innerHTML = "";
+      $("barberArea").innerHTML = barberErrorHtml(new Error("sem conexão com o sistema de agendamentos"));
+      wireBarberRetry();
+      return;
+    }
+    var todayIso = isoDate(new Date());
+    var startDate = (barberView.mode === "day" && barberView.date && barberView.date < todayIso)
+      ? barberView.date : todayIso;
+    $("barberArea").innerHTML = '<p class="loading-note"><span class="spin light"></span> Carregando os clientes marcados…</p>';
+    sb.from("appointments").select("*")
+      .gte("date", startDate)
+      .in("status", ["marcado", "concluido"])
+      .order("date", { ascending:true })
       .order("time", { ascending:true })
+      .limit(300)
       .then(function(res){
-        if (res.error){ $("barberArea").innerHTML = '<div class="empty-note">' + esc(translateError(res.error)) + '</div>'; return; }
-        var rows = (res.data || []).filter(function(r){ return r.status !== "cancelado"; });
-        var total = rows.reduce(function(acc, r){ return acc + Number(r.price || 0); }, 0);
-        var done = rows.filter(function(r){ return r.status === "concluido"; }).length;
-        $("barberStats").innerHTML =
-          '<div class="stat"><div class="v">' + rows.length + '</div><div class="l">clientes no dia</div></div>' +
-          '<div class="stat"><div class="v">' + done + '</div><div class="l">atendidos</div></div>' +
-          '<div class="stat"><div class="v">' + money(total).replace(",00","") + '</div><div class="l">total do dia</div></div>';
-        if (!rows.length){
-          $("barberArea").innerHTML = '<div class="empty-note">Nenhum cliente marcado para ' + esc(prettyDate(date)) + '.<br />Quando alguém agendar, aparece aqui na hora.</div>';
+        if (res.error){
+          $("barberStats").innerHTML = "";
+          $("barberArea").innerHTML = barberErrorHtml(res.error);
+          wireBarberRetry();
           return;
         }
-        $("barberArea").innerHTML = '<div class="appt-list">' + rows.map(function(r){
-          var t = normTime(r.time);
-          var digits = String(r.client_phone || "").replace(/\D/g, "");
-          var wa = digits ? ' · <a href="https://wa.me/' + (digits.length <= 11 ? "55" + digits : digits) + '" target="_blank" rel="noopener">' + esc(r.client_phone) + ' (WhatsApp)</a>' : "";
-          return '<div class="appt">' +
-            '<div class="when"><div class="time-big">' + esc(timeLabel(t)) + '</div><div class="date-sm">' + esc(t) + '</div></div>' +
-            '<div><div class="who">' + esc(r.client_name || "Cliente") + '</div>' +
-            '<div class="what">' + esc(r.service) + ' · ' + money(r.price) + wa + '</div></div>' +
-            '<div class="actions">' + statusBadge(r.status) +
-              (r.status === "marcado"
-                ? '<button class="btn btn-gold btn-sm" type="button" data-done="' + esc(r.id) + '">Concluir</button>' +
-                  '<button class="btn btn-danger btn-sm" type="button" data-cancel-barber="' + esc(r.id) + '">Cancelar</button>'
-                : '') +
-            '</div></div>';
-        }).join("") + '</div>';
-
-        function barberUpdate(id, status, btn, okMsg){
-          setBusy(btn, true, "Salvando…");
-          sb.from("appointments").update({ status: status }).eq("id", id)
-            .then(function(res){
-              if (res.error){ setBusy(btn, false); toast(translateError(res.error), true); return; }
-              toast(okMsg);
-              loadBarber(); loadTimes();
-            }).catch(function(e){ setBusy(btn, false); toast(translateError(e), true); });
-        }
-        Array.prototype.forEach.call($("barberArea").querySelectorAll("[data-done]"), function(btn){
-          btn.addEventListener("click", function(){ barberUpdate(btn.getAttribute("data-done"), "concluido", btn, "Atendimento concluído. Bom trabalho!"); });
+        var all = res.data || [];
+        var upcomingMarked = all.filter(function(r){
+          return r.date >= todayIso && r.status === "marcado";
         });
-        Array.prototype.forEach.call($("barberArea").querySelectorAll("[data-cancel-barber]"), function(btn){
-          btn.addEventListener("click", function(){
-            var id = btn.getAttribute("data-cancel-barber");
-            confirmModal("Cancelar este cliente?", "O horário volta a ficar livre na agenda.", "Sim, cancelar", function(){
-              barberUpdate(id, "cancelado", btn, "Agendamento cancelado e horário liberado.");
+        var others = barberView.mode === "day"
+          ? upcomingMarked.filter(function(r){ return r.date !== barberView.date; }).length
+          : 0;
+        var rows = barberView.mode === "day"
+          ? all.filter(function(r){ return r.date === barberView.date; })
+          : all.filter(function(r){
+              return r.date >= todayIso &&
+                (r.status === "marcado" || (r.status === "concluido" && r.date === todayIso));
             });
-          });
+        var marked = rows.filter(function(r){ return r.status === "marcado"; }).length;
+        var done = rows.filter(function(r){ return r.status === "concluido"; }).length;
+        var total = rows.reduce(function(acc, r){ return acc + Number(r.price || 0); }, 0);
+        $("barberStats").innerHTML =
+          '<div class="stat"><div class="v">' + marked + '</div><div class="l">' +
+            (barberView.mode === "day" ? "marcados neste dia" : "clientes marcados") + '</div></div>' +
+          '<div class="stat"><div class="v">' + done + '</div><div class="l">já atendidos</div></div>' +
+          '<div class="stat"><div class="v">' + money(total).replace(",00","") + '</div><div class="l">' +
+            (barberView.mode === "day" ? "total do dia" : "total marcado") + '</div></div>';
+
+        var filterNote = "";
+        if (barberView.mode === "day"){
+          filterNote = '<div class="agenda-filter-note">Mostrando só <strong>' +
+            esc(prettyDate(barberView.date)) + '</strong>.' +
+            (others
+              ? ' Você tem mais <strong>' + others + (others === 1 ? " cliente marcado" : " clientes marcados") +
+                '</strong> nos outros dias.'
+              : '') +
+            ' <button class="link-btn" type="button" data-barber-all>Ver hoje em diante</button></div>';
+        }
+
+        if (!rows.length){
+          if (barberView.mode === "day" && others){
+            $("barberArea").innerHTML = filterNote +
+              '<div class="agenda-empty"><strong>Nenhum cliente neste dia</strong>' +
+              'Ninguém marcou para ' + esc(prettyDate(barberView.date)) + ' ainda, mas tem cliente marcado nos próximos dias.' +
+              '<br /><button class="btn btn-gold" type="button" data-barber-all>Ver todos os clientes marcados</button></div>';
+          } else if (barberView.mode === "day"){
+            $("barberArea").innerHTML = filterNote +
+              '<div class="agenda-empty"><strong>Nenhum cliente marcado ainda</strong>' +
+              'Ninguém marcou para ' + esc(prettyDate(barberView.date)) +
+              ' ainda. Quando um cliente marcar pelo link da barbearia, o nome, o dia e a hora aparecem aqui.</div>';
+          } else {
+            $("barberArea").innerHTML =
+              '<div class="agenda-empty"><strong>Nenhum cliente marcado ainda</strong>' +
+              'Quando um cliente marcar pelo link da barbearia, o nome, o dia e a hora aparecem aqui.</div>';
+          }
+          wireBarberActions();
+          return;
+        }
+
+        var groups = [], byDate = {};
+        rows.forEach(function(r){
+          if (!byDate[r.date]){ byDate[r.date] = []; groups.push(r.date); }
+          byDate[r.date].push(r);
         });
+        $("barberArea").innerHTML = filterNote + groups.map(function(date){
+          var dayRows = byDate[date];
+          return '<div class="agenda-day">' +
+            '<div class="agenda-day-head"><h4>' + esc(barberDayLabel(date)) + '</h4>' +
+            '<span class="agenda-day-date">' + esc(prettyDate(date)) + '</span>' +
+            '<span class="agenda-day-count">' + dayRows.length +
+              (dayRows.length === 1 ? " cliente" : " clientes") + '</span></div>' +
+            '<div class="appt-list">' + dayRows.map(barberCard).join("") + '</div></div>';
+        }).join("");
+        wireBarberActions();
       })
-      .catch(function(e){ $("barberArea").innerHTML = '<div class="empty-note">' + esc(translateError(e)) + '</div>'; });
+      .catch(function(e){
+        $("barberStats").innerHTML = "";
+        $("barberArea").innerHTML = barberErrorHtml(e);
+        wireBarberRetry();
+      });
   }
-  $("barberDate").addEventListener("change", loadBarber);
-  $("btnBarberToday").addEventListener("click", function(){ $("barberDate").value = isoDate(new Date()); loadBarber(); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-barber-filter]"), function(btn){
+    btn.addEventListener("click", function(){
+      var which = btn.getAttribute("data-barber-filter");
+      if (which === "upcoming"){
+        barberView = { mode:"upcoming", date:"" };
+      } else {
+        var d = new Date();
+        if (which === "tomorrow") d.setDate(d.getDate() + 1);
+        barberView = { mode:"day", date:isoDate(d) };
+      }
+      loadBarber();
+    });
+  });
+  $("barberDate").addEventListener("change", function(){
+    if (!this.value) return;
+    barberView = { mode:"day", date:this.value };
+    loadBarber();
+  });
   $("btnBarberRefresh").addEventListener("click", loadBarber);
 
   /* ===== Configurações da barbearia (nome e horários do barbeiro) ===== */
@@ -1818,6 +2043,7 @@
     if (clientMode && tab === "dono") tab = "clientes";
     mainTab = tab;
     var logged = !!user, owner = isOwner() && !clientMode;
+    document.body.classList.toggle("owner-dono", tab === "dono" && logged && owner);
     Array.prototype.forEach.call($("mainNav").querySelectorAll("[data-main]"), function(b){
       var on = b.getAttribute("data-main") === tab;
       b.classList.toggle("active", on);
@@ -1853,14 +2079,16 @@
     var showAgenda = owner && (tab === "agendamentos" || tab === "dono");
     $("viewBarber").classList.toggle("hidden", !showAgenda);
     /* Em Agendamentos o dono vê só os clientes marcados;
-       na aba Dono vê a edição da barbearia e, embaixo, os clientes. */
+       na aba Dono os clientes marcados vêm primeiro, e a edição logo depois. */
     $("settingsBox").classList.toggle("hidden", tab !== "dono");
     $("barberAgendaTitle").textContent = tab === "dono" ? "Clientes marcados" : "Clientes marcados por dia e hora";
     if (logged){
       var name = (profile && profile.name) || (user.user_metadata && user.user_metadata.name) || user.email || "";
       if (tab === "dono"){
         $("appGreeting").innerHTML = "Área do dono" + (owner ? '<span class="role-badge">Dono</span>' : "");
-        $("appSub").textContent = "Preencha o nome da barbearia, os nomes e valores dos cortes, os dias, a hora que abre e a hora que fecha. Depois toque em Salvar.";
+        $("appSub").textContent = owner
+          ? "Logo aqui embaixo estão os clientes marcados, com o dia e a hora de cada um. Depois você edita o nome da barbearia, os cortes, os valores e os horários."
+          : "Preencha o nome da barbearia, os nomes e valores dos cortes, os dias, a hora que abre e a hora que fecha. Depois toque em Salvar.";
       } else if (tab === "agendamentos"){
         $("appGreeting").textContent = "Agendamentos";
         $("appSub").textContent = owner
