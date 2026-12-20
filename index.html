@@ -298,6 +298,17 @@
     .main-nav .mn-sub{font-size:.76rem}
   }
   .gate-box{background:var(--card);border:1px solid var(--gold-dark);border-radius:20px;padding:26px 20px;margin-top:28px}
+  /* ---------- modo cliente (?cliente=1): sem aba Dono e sem planos ---------- */
+  body.client-mode .main-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.client-mode [data-main="dono"],
+  body.client-mode #btnHeroOwner,
+  body.client-mode #donoGate,
+  body.client-mode #donoClaim,
+  body.client-mode #planosDono{display:none !important}
+  .client-link-box{background:var(--bg2);border:1px dashed var(--gold-dark);border-radius:14px;padding:18px 16px;margin-top:20px}
+  .client-link-box h4{margin:0;font-family:"Barlow Condensed",sans-serif;font-size:1.45rem;font-weight:700;text-transform:uppercase;line-height:1.1;color:var(--gold-2)}
+  .client-link-box p{color:var(--muted);margin:8px 0 0}
+  .client-link-box code{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 9px;color:var(--gold-2);font-weight:700;word-break:break-all}
   @media(min-width:760px){.gate-box{padding:32px}}
   .gate-box h2{margin:0;font-size:2.1rem;text-transform:uppercase;line-height:1.05}
   .gate-box p{color:var(--muted);max-width:38rem}
@@ -716,6 +727,11 @@
         </div>
         <p class="cfg-preview" id="cfgPreview"></p>
         <button class="btn btn-gold btn-block" type="button" id="btnSaveSettings">Salvar configurações, cortes e valores</button>
+        <div class="client-link-box">
+          <h4>Link para enviar aos clientes</h4>
+          <p>Para o cliente marcar o dia e o horário sem ver a área do dono nem os planos do aplicativo, envie o link da sua barbearia com <code>?cliente=1</code> no final.</p>
+          <p>Ele abre direto na aba <strong style="color:var(--text)">Clientes</strong>, escolhe o serviço, o dia e a hora — e na aba <strong style="color:var(--text)">Agendamentos</strong> vê ou cancela o horário dele.</p>
+        </div>
       </div>
 
       <h3 class="barber-agenda-title" id="barberAgendaTitle">Clientes marcados</h3>
@@ -827,6 +843,14 @@
   var occupied = {};            /* horário -> true */
   var recoveryMode = false;
   var mainTab = "clientes";     /* clientes | agendamentos | dono */
+  /* Link do cliente: ?cliente=1 abre direto em Clientes e esconde a aba
+     Dono e os planos. Sem o parâmetro, o aplicativo completo aparece. */
+  var clientMode = false;
+  try {
+    var clienteParam = new URLSearchParams(window.location.search).get("cliente");
+    clientMode = clienteParam === "1" || clienteParam === "true" || clienteParam === "sim";
+  } catch(e){ clientMode = false; }
+  if (clientMode) document.body.classList.add("client-mode");
   function isOwner(){
     return !!(profile && (profile.role === "barbeiro" || profile.role === "dono" || profile.role === "owner"));
   }
@@ -1530,8 +1554,9 @@
 
   /* ===== Navegação principal: Clientes / Agendamentos / Dono ===== */
   function showMain(tab, scroll){
+    if (clientMode && tab === "dono") tab = "clientes";
     mainTab = tab;
-    var logged = !!user, owner = isOwner();
+    var logged = !!user, owner = isOwner() && !clientMode;
     Array.prototype.forEach.call($("mainNav").querySelectorAll("[data-main]"), function(b){
       var on = b.getAttribute("data-main") === tab;
       b.classList.toggle("active", on);
@@ -1556,8 +1581,8 @@
     $("agendGate").classList.toggle("hidden", !(tab === "agendamentos" && !logged));
     $("donoGate").classList.toggle("hidden", !(tab === "dono" && !logged));
     $("donoClaim").classList.toggle("hidden", !(tab === "dono" && logged && !owner));
-    /* Planos e valores bem visíveis para o dono, logado ou não. */
-    $("planosDono").classList.toggle("hidden", tab !== "dono");
+    /* Planos e valores bem visíveis para o dono, logado ou não — nunca no link do cliente. */
+    $("planosDono").classList.toggle("hidden", clientMode || tab !== "dono");
     var showApp = logged && (tab === "clientes" || tab === "agendamentos" || (tab === "dono" && owner));
     $("appSection").classList.toggle("hidden", !showApp);
     $("viewBook").classList.toggle("hidden", tab !== "clientes");
